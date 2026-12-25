@@ -171,7 +171,7 @@ body.dark-mode #champions {
 .champ-table .champ-tie { background: var(--champ-warn-bg); color: var(--champ-warn); font-weight: 700; }
 .champ-gap > th { box-shadow: inset 4px 0 0 var(--champ-bad); }
 .champ-gap > td:last-child { color: var(--champ-bad); font-weight: 700; }
-#champ-move-list td { white-space: nowrap; }
+#champ-move-list td, #champ-speed-table :is(th, td) { white-space: nowrap; }
 .champ-picked { background: var(--surface-bg); }
 
 .champ-checks { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-bottom: 0.75rem; }
