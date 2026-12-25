@@ -2510,6 +2510,7 @@ function getPathForSection(sectionId) {
         'card-lookup': '/tools/card-lookup',
         'meta-tracker': '/tools/meta-tracker',
         'lp-calc': '/tools/lp-calculator',
+        champions: window.Champions.currentPath(),
         admin: '/admin'
     };
 
@@ -2533,6 +2534,7 @@ function getRouteFromLocation() {
     if (pathname === '/tools/meta-tracker') return { type: 'meta-tracker' };
     if (pathname === '/tools/lp-calculator') return { type: 'lp-calc' };
     if (pathname === '/admin') return { type: 'admin' };
+    if (/^\/champions(\/|$)/.test(pathname)) return { type: 'champions' };
 
     const tournamentMatch = pathname.match(/^\/tournaments\/([^/]+)$/);
     if (tournamentMatch) return { type: 'tournament-detail', id: decodeURIComponent(tournamentMatch[1]) };
@@ -2615,6 +2617,12 @@ async function renderRouteFromLocation(options = {}) {
 
     if (route.type === 'card-lookup' || route.type === 'meta-tracker' || route.type === 'lp-calc') {
         switchSection(route.type, { updateUrl: false, skipAuthPrompt: true });
+        return;
+    }
+
+    if (route.type === 'champions') {
+        window.Champions.setPathFromLocation();
+        switchSection('champions', { updateUrl: false, skipAuthPrompt: true });
         return;
     }
 
@@ -2720,6 +2728,10 @@ function activateSection(sectionId, trackHistory = true) {
     if (sectionId === 'lp-calc') {
         renderLpDisplay();
         renderLpScores();
+    }
+
+    if (sectionId === 'champions') {
+        window.Champions.render();
     }
 
     if (sectionId === 'admin') {

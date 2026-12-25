@@ -14,6 +14,7 @@
  * WebSocket API (server/ws-handler/) instead -- see server/realtime.js.
  */
 const http = require('http');
+const path = require('path');
 const express = require('express');
 require('dotenv').config();
 
@@ -60,6 +61,9 @@ expressApp.get('/tcg-frontend.css', (req, res) => {
 expressApp.get('/tcg-frontend.js', (req, res) => {
   res.sendFile(FRONTEND_JS, { root: __dirname });
 });
+
+// Pokémon Champions assets: section code, data.json, and the damage calculator.
+expressApp.use('/pokemon-champions', express.static(path.join(__dirname, 'pokemon-champions'), { index: false, redirect: false }));
 
 // Every non-API and non-Socket.IO route should render the single-page frontend shell.
 expressApp.get(/^(?!\/(api|socket\.io)).*/, (req, res) => {

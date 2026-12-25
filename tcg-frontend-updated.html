@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="The Duel Club — Yu-Gi-Oh! tournament management and player tools.">
+    <meta name="description" content="The Duel Club: Yu-Gi-Oh! tournaments and player tools, plus a team builder, damage calculator, Speed tiers, and Pokédex for Pokémon Champions.">
     <title>The Duel Club</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎴</text></svg>">
     <!-- Single shared stylesheet for the static frontend shell. -->
     <link rel="stylesheet" href="/tcg-frontend.css">
+    <link rel="stylesheet" href="/pokemon-champions/champions.css">
 </head>
 <body>
     <!-- Sticky app header with section navigation and auth-related controls. -->
@@ -18,6 +19,7 @@
                 <button class="public-nav-btn" onclick="switchSection('card-lookup')" id="card-lookup-btn">Card Lookup</button>
                 <button class="public-nav-btn" onclick="switchSection('meta-tracker')" id="meta-tracker-btn">Meta Tracker</button>
                 <button class="public-nav-btn" onclick="switchSection('lp-calc')" id="lp-calc-btn">LP Calculator</button>
+                <button class="public-nav-btn" onclick="Champions.open()" id="champions-btn">Champions</button>
                 <button onclick="switchSection('dashboard')" id="dashboard-btn" style="display:none;">Dashboard</button>
                 <button onclick="switchSection('create')" id="create-btn" style="display:none;">Create</button>
                 <button onclick="switchSection('decklists')" id="decklists-btn" style="display:none;">Decklists</button>
@@ -46,6 +48,14 @@
                 <div class="landing-actions">
                     <button class="btn" onclick="goToAuth('signup')">Create an Account</button>
                     <button class="btn secondary" onclick="goToAuth('login')">Login</button>
+                </div>
+            </div>
+            <div class="landing-preview champ-landing">
+                <h2>Also Playing: Pokémon Champions</h2>
+                <p>Build a legal team, check your damage, and see who outspeeds you. Free, no account needed.</p>
+                <div class="landing-actions">
+                    <button class="btn" onclick="Champions.open('/champions/teams')">Build a Team</button>
+                    <button class="btn secondary" onclick="Champions.open()">See All the Tools</button>
                 </div>
             </div>
             <div class="landing-preview">
@@ -477,6 +487,12 @@
             </div>
         </section>
 
+        <!-- Pokémon Champions Section: rendered by pokemon-champions/champions.js.
+             Routes: /champions and /champions/{teams,damage,speed,dex,dex/<id>}. -->
+        <section id="champions">
+            <div id="champions-root"></div>
+        </section>
+
         <!-- User Profile Section -->
         <section id="user-profile">
             <button class="btn secondary" onclick="goBack()" style="margin-bottom: 1.5rem;">← Back</button>
@@ -573,6 +589,8 @@
     -->
     <script src="/config.js"></script>
     <script src="/socket.io/socket.io.js"></script>
+    <script src="/pokemon-champions/core.js"></script>
+    <script src="/pokemon-champions/champions.js"></script>
     <script src="/tcg-frontend.js"></script>
 </body>
 </html>

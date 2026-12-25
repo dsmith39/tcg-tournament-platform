@@ -1,0 +1,154 @@
+// Pokémon Champions rules and math, tested against the shipped data.json and calc.js.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const data = require('../pokemon-champions/data.json');
+const calc = require('../pokemon-champions/calc.js');
+const core = require('../pokemon-champions/core.js')(data);
+
+const set = (species, extra = {}) => ({ ...core.emptySet(), species, ...extra });
+const LEGAL = `Rillaboom @ Assault Vest
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 15 Atk / 6 SpD / 13 Spe
+Adamant Nature
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- High Horsepower
+
+Heatran (M) @ Heatranite
+Ability: Flash Fire
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
+- Heat Wave
+- Earth Power
+- Flash Cannon
+- Protect
+
+Kitty (Incineroar) (M) @ Sitrus Berry
+Ability: Intimidate
+EVs: 32 HP / 17 Def / 17 SpD
+Careful Nature
+- Fake Out
+- Flare Blitz
+- Throat Chop
+- Parting Shot
+
+Garchomp @ Choice Scarf
+Ability: Rough Skin
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Claw
+- Earthquake
+- Rock Slide
+- Stomping Tantrum`;
+const team = (paste, format = 'doubles') => core.cleanTeam({ name: 'Test', format, sets: core.parsePaste(paste).sets });
+
+test('data is complete and dated', () => {
+  assert.match(data.meta.regulation.id, /^M-[A-Z]$/);
+  assert.ok(data.meta.regulation.start < data.meta.regulation.end);
+  for (const species of Object.values(data.species)) {
+    assert.equal(species.stats.length, 6, species.name);
+    assert.ok(species.moves.length && species.abilities.length && species.types.length, species.name);
+    for (const move of species.moves) assert.ok(data.moves[move], `${species.name} ${move}`);
+    for (const ability of species.abilities) assert.ok(core.findAbility(ability), `${species.name} ${ability}`);
+    if (species.mega) assert.ok(core.stoneFor(species), `${species.name} has no stone`);
+  }
+});
+
+test('level 50 stats match the Smogon calculator for every Pokémon', () => {
+  const generation = calc.Generations.get(0);
+  for (const species of Object.values(data.species)) {
+    core.STATS.forEach((stat, index) => {
+      for (const [points, nature] of [[0, 'Serious'], [32, 'Adamant'], [17, 'Jolly'], [32, 'Timid'], [5, 'Bold'], [9, 'Calm']]) {
+        assert.equal(core.calcStat(index, species.stats[index], points, nature),
+          calc.calcStat(generation, stat, species.stats[index], 31, points, 50, nature), `${species.name} ${stat} ${points} ${nature}`);
+      }
+    });
+  }
+});
+
+test('a legal team passes, and survives paste and share round trips', () => {
+  const legal = team(LEGAL);
+  const report = core.checkTeam(legal);
+  assert.deepEqual([report.status, report.errors, report.todo], ['legal', [], []]);
+  assert.equal(legal.sets[2].species, 'Incineroar');
+  assert.deepEqual(core.parsePaste(core.formatPaste(legal)).sets, legal.sets.slice(0, 4));
+  assert.deepEqual(core.decodeTeam(core.encodeTeam(legal)), legal);
+});
+
+test('every kind of mistake is caught', () => {
+  const errorsFor = (...sets) => core.checkTeam(core.cleanTeam({ sets })).errors.join('\n');
+  assert.match(errorsFor(set('Koraidon')), /isn't available/);
+  assert.match(errorsFor(set('Garchomp'), set('Garchomp')), /same species/);
+  assert.match(errorsFor(set('Garchomp', { item: 'Life Orb' }), set('Rillaboom', { item: 'Life Orb' })), /already on Garchomp/);
+  assert.match(errorsFor(set('Garchomp', { item: 'Heatranite' })), /doesn't Mega Evolve it/);
+  assert.match(errorsFor(set('Garchomp', { item: 'Booster Energy' })), /isn't available/);
+  assert.match(errorsFor(set('Garchomp', { ability: 'Intimidate' })), /can't have Intimidate/);
+  assert.match(errorsFor(set('Garchomp', { sp: [32, 32, 32, 0, 0, 0] })), /96 Stat Points/);
+  assert.match(errorsFor(set('Incineroar', { moves: ['Knock Off'] })), /can't learn Knock Off/);
+  assert.match(errorsFor(set('Incineroar', { moves: ['Fake Out', 'Fake Out'] })), /same move twice/);
+  assert.match(errorsFor(set('Rillaboom', { item: 'Assault Vest', moves: ['Protect'] })), /Assault Vest blocks/);
+  assert.match(errorsFor(set('Heatran-Mega')), /normal form/);
+});
+
+test('singles needs 3 and doubles needs 4', () => {
+  const three = LEGAL.split('\n\n').slice(0, 3).join('\n\n');
+  assert.equal(core.checkTeam(team(three, 'singles')).status, 'legal');
+  assert.equal(core.checkTeam(team(three, 'doubles')).status, 'unfinished');
+});
+
+test('Scarlet and Violet EVs are cleared with a warning', () => {
+  const { sets, problems } = core.parsePaste('Garchomp @ Life Orb\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Earthquake');
+  assert.deepEqual(sets[0].sp, [0, 0, 0, 0, 0, 0]);
+  assert.match(problems[0], /EVs from another game/);
+});
+
+test('names resolve the way players type them', () => {
+  assert.equal(core.findSpecies('Mega Charizard Y').name, 'Charizard-Mega-Y');
+  assert.equal(core.findSpecies('Alolan Ninetales').name, 'Ninetales-Alola');
+  assert.equal(core.findSpecies('Wash Rotom').name, 'Rotom-Wash');
+  assert.equal(core.findSpecies('Vivillon-Polar').name, 'Vivillon');
+  assert.equal(core.findSpecies('constructor'), null);
+});
+
+test('broken share links and saved data never throw', () => {
+  for (const bad of ['', '%%%', 'bm90IGpzb24', btoa('[1,2,3]'), btoa('["a","b",[[1]]]')]) core.decodeTeam(bad);
+  assert.equal(core.decodeTeam('%%%'), null);
+  assert.equal(core.cleanTeam({ format: '__proto__', sets: [null, { sp: 'x', moves: 5 }] }).sets.length, 6);
+});
+
+test('type math counts abilities, Megas and shared weaknesses', () => {
+  assert.equal(core.damageTaken('Fire', ['Steel', 'Fire'], 'Flash Fire'), 0);
+  assert.equal(core.damageTaken('Ground', ['Fire', 'Steel'], ''), 4);
+  const report = core.coverage(team(LEGAL));
+  assert.equal(report.defense.find((row) => row.type === 'Ground').taken[1], 4);
+  assert.ok(report.attacks.includes('Ground') && !report.holes.includes('Fire'));
+  assert.equal(core.megaOf(team(LEGAL).sets[1]).name, 'Heatran-Mega');
+});
+
+// Expected numbers come from pokemon/tools/pkc.mjs, the Pokémon team's own
+// calculator command line, on 2026-12-24 (library/meta-doubles.md).
+test('damage matches the known results', () => {
+  const regidrago = set('Regidrago', { item: 'Dragon Fang', ability: "Dragon's Maw", nature: 'Timid', sp: [2, 0, 0, 32, 0, 32] });
+  const sneasler = set('Sneasler', { item: 'White Herb', nature: 'Adamant', sp: [2, 32, 0, 0, 0, 32] });
+  const rillaboom = set('Rillaboom', { item: 'Assault Vest', ability: 'Grassy Surge', nature: 'Adamant', sp: [32, 32, 0, 0, 0, 2] });
+  const heatran = set('Heatran', { item: 'Shuca Berry', ability: 'Flash Fire', nature: 'Modest', sp: [32, 0, 0, 32, 0, 2] });
+  const run = (...args) => { const r = core.damage(calc, ...args); return [r.lowPercent, r.highPercent]; };
+  const near = (actual, expected) => expected.forEach((value, i) => assert.ok(Math.abs(actual[i] - value) <= 0.11, `${actual} vs ${expected}`));
+  near(run(regidrago, sneasler, 'Dragon Energy'), [109.6, 129.9]);
+  near(run(regidrago, rillaboom, 'Dragon Energy'), [61.4, 72.9]);
+  near(run(regidrago, heatran, 'Dragon Energy'), [34.8, 40.9]);
+  near(run(rillaboom, heatran, 'High Horsepower', { terrain: 'Grassy' }), [56.6, 66.7]);
+  near(run(sneasler, heatran, 'Close Combat'), [109.1, 128.3]);
+  assert.equal(core.damage(calc, regidrago, set('Whimsicott'), 'Dragon Energy').high, 0);
+  assert.equal(core.damage(calc, regidrago, sneasler, 'Protect'), null);
+});
+
+test('every damaging move runs for every Pokémon without throwing', () => {
+  const target = set('Garchomp');
+  for (const species of Object.values(data.species)) {
+    for (const move of species.moves.slice(0, 12)) core.damage(calc, set(species.name), target, move);
+  }
+  for (const id of Object.keys(data.moves)) core.damage(calc, set('Garchomp'), set('Rillaboom'), id);
+});
