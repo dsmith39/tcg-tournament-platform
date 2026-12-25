@@ -154,6 +154,7 @@ jobs:
           cp tcg-frontend-updated.html build/frontend/index.html
           cp tcg-frontend.css build/frontend/
           cp tcg-frontend.js build/frontend/
+          cp -r pokemon-champions build/frontend/pokemon-champions
 
           cat > build/frontend/config.js <<EOF
           window.TCG_CONFIG = {

@@ -101,11 +101,22 @@ nav {
     align-items: center;
 }
 
-/* Logged in, the nav carries 11 items; a 2rem gap pushes Logout past the
-   edge of a 1280px screen, so tighten it until there's room. */
-@media (max-width: 1440px) {
-    nav {
-        gap: 0.75rem;
+/* Logged in, the nav carries 12 items, more than one row holds on most
+   laptops. Tighten it and let it wrap so Logout never leaves the screen. */
+@media (min-width: 769px) and (max-width: 1600px) {
+    #nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.1rem 0.25rem;
+    }
+
+    #nav-menu button {
+        white-space: nowrap;
+        padding: 0.35rem 0.6rem;
+    }
+
+    .logo {
+        white-space: nowrap;
     }
 }
 

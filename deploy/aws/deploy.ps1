@@ -126,6 +126,7 @@ try {
   Copy-Item (Join-Path $repoRoot 'tcg-frontend-updated.html') (Join-Path $frontendDir 'index.html')
   Copy-Item (Join-Path $repoRoot 'tcg-frontend.css') $frontendDir
   Copy-Item (Join-Path $repoRoot 'tcg-frontend.js') $frontendDir
+  Copy-Item -Recurse (Join-Path $repoRoot 'pokemon-champions') (Join-Path $frontendDir 'pokemon-champions')
 
   $configJs = @"
 window.TCG_CONFIG = {

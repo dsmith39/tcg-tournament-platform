@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
-    "test:api": "node --test tests/api.integration.test.js",
+    "test:api": "node --test tests/api.integration.test.js tests/champions.test.js",
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:install": "playwright install chromium",
@@ -19,7 +19,10 @@
     "cards:search": "node card-database/src/search_cards.js",
     "cards:download-images": "node card-database/src/download_card_images.js",
     "skills:import": "node scripts/import-duel-links-skills.js",
-    "dl-cards:import": "node scripts/import-duel-links-exclusive-cards.js"
+    "dl-cards:import": "node scripts/import-duel-links-exclusive-cards.js",
+    "test:champions": "node --test tests/champions.test.js",
+    "champions:import": "node scripts/import-champions-data.js",
+    "champions:calc": "node scripts/build-champions-calc.js"
   },
   "dependencies": {
     "@aws-sdk/client-apigatewaymanagementapi": "^3.906.0",
