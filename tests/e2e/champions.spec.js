@@ -254,3 +254,17 @@ for (const screen of SCREENS) {
     await expectNoSidewaysScroll(page, screen.width);
   });
 }
+
+for (const screen of SCREENS) {
+  test(`the Pokédex shows Champions PP on a ${screen.device}, ${screen.theme}`, async ({ page }) => {
+    await useScreen(page, screen);
+    await page.goto('/champions/dex');
+    await page.getByRole('button', { name: 'Moves', exact: true }).click();
+    for (const [name, pp] of [['Rock Slide', '12'], ['Protect', '8'], ['Revival Blessing', '1']]) {
+      await page.locator('#champ-dex-text').fill(name);
+      const row = page.locator('#champ-dex-table tbody tr').filter({ has: page.getByRole('button', { name, exact: true }) });
+      await expect(row.locator('td').nth(4)).toHaveText(pp);
+    }
+    await expectNoSidewaysScroll(page, screen.width);
+  });
+}

@@ -435,7 +435,7 @@ window.Champions = (function () {
             <p id="champ-dex-count" role="status"></p>
             <div class="table-wrap"><table class="champ-table" id="champ-dex-table"></table></div>`;
     }
-    const moveCells = (move) => `<td>${chip(move.type)}</td><td>${move.category}</td><td>${move.power > 1 ? move.power : ''}</td><td>${move.accuracy ? `${move.accuracy}%` : 'Never misses'}</td><td>${move.pp}</td><td>${esc(move.desc)}</td>`;
+    const moveCells = (move) => `<td>${chip(move.type)}</td><td>${move.category}</td><td>${move.power > 1 ? move.power : ''}</td><td>${move.accuracy ? `${move.accuracy}%` : 'Never misses'}</td><td>${move.pp ?? 'Not confirmed'}</td><td>${esc(move.desc)}</td>`;
     const MOVE_HEAD = '<thead><tr><th scope="col">Move</th><th scope="col">Type</th><th scope="col">Kind</th><th scope="col">Power</th><th scope="col">Accuracy</th><th scope="col">PP</th><th scope="col">What it does</th></tr></thead>';
     function drawDex() {
         const table = $('champ-dex-table');
