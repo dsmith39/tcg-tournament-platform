@@ -394,23 +394,21 @@ window.Champions = (function () {
     }
     function drawSpeed() {
         const mine = Number(speed.mine) || 0;
-        const seen = new Set();
-        const all = Object.values(core.data.species).filter((species) => {
-            const key = `${species.num}|${species.stats[5]}`; // forms with the same Speed share a row
-            return !seen.has(key) && seen.add(key);
-        }).map((species) => {
+        const toRow = (species) => {
             const base = species.stats[5];
             const values = [core.calcStat(5, base, 0, 'Brave'), core.calcStat(5, base), core.calcStat(5, base, 32), core.calcStat(5, base, 32, 'Jolly')];
             values.push(species.mega ? null : Math.floor(values[3] * 1.5));
             return { species, base, values: values.map((value) => (value === null ? null : value * (speed.tailwind ? 2 : 1))) };
-        }).sort((a, b) => b.base - a.base || by('name')(a.species, b.species));
+        };
+        const fastestFirst = (a, b) => b.base - a.base || by('name')(a.species, b.species);
+        const all = core.speedRows().map(toRow);
         const mark = (value) => {
             if (value === null) return '<td></td>';
             if (!mine) return `<td>${value}</td>`;
             const [className, sign, words] = value < mine ? ['champ-resist', '✓', 'you move first'] : value === mine ? ['champ-tie', '=', 'Speed tie'] : ['champ-weak', '✕', 'they move first'];
             return `<td class="${className}" title="${words}">${sign} ${value}</td>`;
         };
-        const rows = all.filter(({ species }) => core.toId(species.name).includes(core.toId(speed.text)));
+        const rows = core.speedRows(speed.text).map(toRow).sort(fastestFirst);
         const beaten = all.filter(({ values }) => values[3] < mine).length;
         $('champ-speed-summary').textContent = mine ? `At ${mine} you move before ${beaten} of ${all.length} Pokémon even at their fastest without a Choice Scarf. ✓ means you move first, = is a tie, ✕ means they do.` : 'Enter your Speed to compare. Every number is at level 50.';
         $('champ-speed-table').innerHTML = `
@@ -448,9 +446,7 @@ window.Champions = (function () {
         if (dex.show === 'pokemon') {
             const move = core.findMove(dex.knows), ability = core.findAbility(dex.knows);
             const knows = (species) => !dex.knows.trim() || (move && species.moves.includes(core.toId(move.name))) || (ability && species.abilities.includes(ability.name));
-            // Forms that only exist mid battle stay out of the list, except Megas.
-            const list = speciesList((species) => (species.mega ? dex.megas : !species.battleOnly)
-                && (named(species) || (species.cosmetic || []).some((name) => core.toId(name).includes(text)))
+            const list = speciesList((species) => core.dexShows(species, dex.text, dex.megas)
                 && (!dex.type || species.types.includes(dex.type)) && knows(species));
             if (dex.sort !== 'name') list.sort((a, b) => b.stats[dex.sort] - a.stats[dex.sort]);
             count = list.length; words = ['Pokémon and form', 'Pokémon and forms'];
@@ -466,7 +462,10 @@ window.Champions = (function () {
             count = list.length; words = abilities ? ['Ability', 'Abilities'] : ['item', 'items'];
             table.innerHTML = `<thead><tr><th scope="col">${abilities ? 'Ability' : 'Item'}</th><th scope="col">What it does</th></tr></thead><tbody>${list.map((entry) => `<tr><th scope="row">${abilities ? `<button type="button" class="user-link" data-knows="${esc(entry.name)}" title="See who has it">${esc(entry.name)}</button>` : esc(entry.name)}</th><td>${esc(entry.desc)}</td></tr>`).join('')}</tbody>`;
         }
-        $('champ-dex-count').textContent = count ? `${count} ${words[count === 1 ? 0 : 1]}` : "Nothing matches. If you're sure of the name, it isn't usable in this regulation.";
+        // A real Pokémon hidden by a filter is still usable, so don't say it isn't.
+        const filtered = dex.show === 'pokemon' && Object.values(core.data.species).some((species) => core.matchesName(species, dex.text));
+        $('champ-dex-count').textContent = count ? `${count} ${words[count === 1 ? 0 : 1]}`
+            : filtered ? 'Nothing matches these filters.' : "Nothing matches. If you're sure of the name, it isn't usable in this regulation.";
     }
     function dexEntry(species) {
         const back = `<p>${link('/champions/dex', '← All Pokémon')}</p>`;

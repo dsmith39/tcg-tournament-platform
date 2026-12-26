@@ -188,3 +188,38 @@ test('fainted allies changes nothing but Last Respects and Supreme Overlord', ()
     if (id !== 'lastrespects') assert.deepEqual(rolls(id, 5), rolls(id, 0), id);
   }
 });
+
+// The Pokédex and Speed Tiers searches, as the page runs them.
+const species = Object.values(data.species);
+const dexNames = (text, megas) => species.filter((entry) => core.dexShows(entry, text, megas)).map((entry) => entry.name);
+const speedNames = (text) => core.speedRows(text).map((entry) => entry.name);
+
+test('both searches find every Pokémon by its exact name', () => {
+  for (const entry of species) {
+    assert.ok(dexNames(entry.name).includes(entry.name), `Pokédex: ${entry.name}`);
+    const row = core.speedRows(entry.name).find((shown) => shown.name === entry.name);
+    assert.ok(row, `Speed Tiers: ${entry.name}`);
+    assert.equal(row.stats[5], entry.stats[5], entry.name);
+  }
+});
+
+test('both searches understand the names players use, and part of a name', () => {
+  for (const [typed, name] of [['Mega Garchomp', 'Garchomp-Mega'], ['Alolan Ninetales', 'Ninetales-Alola'], ['Wash Rotom', 'Rotom-Wash'],
+    ['Hisuian Arcanine', 'Arcanine-Hisui'], ['mega charizard y', 'Charizard-Mega-Y'], ['mega charizard', 'Charizard-Mega-X'], ['galarian slow', 'Slowking-Galar'], ['garch', 'Garchomp']]) {
+    assert.ok(dexNames(typed).includes(name), `Pokédex: ${typed}`);
+    assert.ok(speedNames(typed).includes(name), `Speed Tiers: ${typed}`);
+  }
+  assert.deepEqual(dexNames('Alolan Ninetales'), ['Ninetales-Alola']);
+  assert.deepEqual(speedNames('Wash Rotom'), ['Rotom-Wash']);
+  for (const nothing of ['Koraidon', 'Mega Koraidon', 'qqqq', 'constructor']) {
+    assert.deepEqual([dexNames(nothing), speedNames(nothing)], [[], []], nothing);
+  }
+});
+
+test('search keeps the Mega filter and the shared Speed rows', () => {
+  assert.ok(!dexNames('Mega Garchomp', false).length);
+  assert.ok(!dexNames('').some((name) => name === 'Aegislash-Blade'), 'battle only forms stay out until asked for by name');
+  const all = core.speedRows('');
+  assert.equal(all.length, new Set(species.map((entry) => `${entry.num}|${entry.stats[5]}`)).size);
+  assert.ok(all.some((entry) => entry.name === 'Rotom') && !all.some((entry) => entry.name === 'Rotom-Wash'));
+});

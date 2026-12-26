@@ -63,6 +63,42 @@
     const findAbility = finder(data.abilities);
     const findNature = (name) => natureIds[toId(name)] || null;
 
+    // What players call a form, where that isn't how its name is written:
+    // "Mega Charizard X", "Alolan Ninetales", "Wash Rotom".
+    function spokenNames(name) {
+      let match;
+      if ((match = name.match(/^(.+)-Mega(?:-([XYZ]))?$/))) return [['mega', `mega${toId(match[1])}${toId(match[2])}`]];
+      if ((match = name.match(/^Rotom-(.+)$/))) return [['', `${toId(match[1])}rotom`]];
+      for (const [word, region] of Object.entries(REGIONS)) {
+        const parts = name.split('-');
+        if (parts.some((part) => toId(part) === region)) return [[word, word + toId(parts.filter((part) => toId(part) !== region).join(''))]];
+      }
+      return [];
+    }
+    // Does a search box's text mean this Pokémon? Any part of its name counts.
+    function matchesName(species, text) {
+      const id = toId(text);
+      if (!id || findSpecies(text) === species) return true;
+      if ([species.name, ...(species.cosmetic || [])].some((name) => toId(name).includes(id))) return true;
+      return spokenNames(species.name).some(([word, spoken]) => id.startsWith(word) && spoken.startsWith(id));
+    }
+    // The Pokédex list. Forms that only exist mid battle stay out, except Megas,
+    // unless one is asked for by name.
+    const dexShows = (species, text = '', megas = true) =>
+      (species.mega ? megas : !species.battleOnly || findSpecies(text) === species) && matchesName(species, text);
+    // Speed Tiers: forms with the same Speed share a row, named for the one searched for.
+    function speedRows(text = '') {
+      const rows = new Map();
+      for (const species of Object.values(data.species)) {
+        const key = `${species.num}|${species.stats[5]}`;
+        rows.set(key, [...(rows.get(key) || []), species]);
+      }
+      const exact = findSpecies(text);
+      return [...rows.values()]
+        .map((forms) => (forms.includes(exact) ? exact : forms.find((species) => matchesName(species, text))))
+        .filter(Boolean);
+    }
+
     function calcStat(index, base, points = 0, nature = '') {
       if (index === 0) return base + points + 75;
       const [plus, minus] = data.natures[nature] || [];
@@ -311,7 +347,7 @@
 
     return {
       data, STATS, STAT_LABELS, SP_TOTAL, SP_MAX, TEAM_SIZE, FORMATS, typeNames, toId, clampSp, emptySet,
-      findSpecies, findMove, findItem, findAbility, findNature, calcStat, statsOf, spTotal, formatSp, megaOf, stoneFor, itemsFor, speedOf,
+      findSpecies, matchesName, dexShows, speedRows, findMove, findItem, findAbility, findNature, calcStat, statsOf, spTotal, formatSp, megaOf, stoneFor, itemsFor, speedOf,
       cleanTeam, parsePaste, formatPaste, encodeTeam, decodeTeam, checkTeam, effectiveness, damageTaken, coverage, damage
     };
   };

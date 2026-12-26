@@ -223,3 +223,34 @@ for (const screen of SCREENS) {
     await expectNoSidewaysScroll(page, screen.width);
   });
 }
+
+for (const screen of SCREENS) {
+  test(`searches find forms by the names players use on a ${screen.device}, ${screen.theme}`, async ({ page }) => {
+    await useScreen(page, screen);
+    const link = (name) => page.getByRole('link', { name, exact: true });
+    await page.goto('/champions/dex');
+    for (const [typed, name] of [['Mega Garchomp', 'Garchomp-Mega'], ['Alolan Ninetales', 'Ninetales-Alola'],
+      ['Wash Rotom', 'Rotom-Wash'], ['Hisuian Arcanine', 'Arcanine-Hisui'], ['garch', 'Garchomp']]) {
+      await page.locator('#champ-dex-text').fill(typed);
+      await expect(page.locator('#champ-dex-table').getByRole('link', { name, exact: true })).toBeVisible();
+    }
+    await page.locator('#champ-dex-text').fill('Mega Garchomp');
+    await page.locator('#champ-dex-megas').uncheck();
+    await expect(page.locator('#champ-dex-count')).toHaveText('Nothing matches these filters.');
+    await page.locator('#champ-dex-text').fill('Koraidon');
+    await expect(page.locator('#champ-dex-count')).toContainText("isn't usable in this regulation");
+    await expectNoSidewaysScroll(page, screen.width);
+
+    await page.goto('/champions/speed');
+    // Base Speed from data.json, then the fastest possible at level 50.
+    for (const [typed, base] of [['Rotom-Wash', '86'], ['Slowking-Galar', '30'], ['Basculegion-F', '78']]) {
+      await page.locator('#champ-speed-text').fill(typed);
+      const row = page.locator('#champ-speed-table tbody tr').filter({ has: link(typed) });
+      await expect(row).toHaveCount(1);
+      await expect(row.locator('td').first()).toHaveText(base);
+    }
+    await page.locator('#champ-speed-text').fill('qqqq');
+    await expect(page.locator('#champ-speed-table')).toContainText('No Pokémon by that name.');
+    await expectNoSidewaysScroll(page, screen.width);
+  });
+}
