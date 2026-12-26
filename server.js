@@ -18,7 +18,7 @@ const path = require('path');
 const express = require('express');
 require('dotenv').config();
 
-const { registerApi } = require('./server/api-server');
+const { registerApi, errorHandler } = require('./server/api-server');
 const { attachSocketIo } = require('./server/realtime');
 
 const host = process.env.HOST || '127.0.0.1';
@@ -69,6 +69,9 @@ expressApp.use('/pokemon-champions', express.static(path.join(__dirname, 'pokemo
 expressApp.get(/^(?!\/(api|socket\.io)).*/, (req, res) => {
   res.sendFile(FRONTEND_HTML, { root: __dirname });
 });
+
+// Errors from the static routes above get the same trimmed log as API errors.
+expressApp.use(errorHandler);
 
 // Bind host/port from environment for local and CI compatibility.
 server.listen(port, host, () => {

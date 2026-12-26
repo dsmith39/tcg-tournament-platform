@@ -77,6 +77,54 @@ function normalizeDeckSkills(skills, game) {
     .join('\n');
 }
 
+// What a client is told when a request is rejected before it reaches a route.
+const REQUEST_ERROR_MESSAGES = {
+  413: 'Request body too large',
+  415: 'Unsupported request format'
+};
+
+// express.json() marks most bad bodies with a 4xx status, but a garbage
+// Content-Type throws a bare TypeError that would otherwise count as a 500.
+const parseJson = express.json();
+function parseJsonBody(req, res, next) {
+  try {
+    parseJson(req, res, next);
+  } catch (error) {
+    error.status = 400;
+    error.type = 'content-type.invalid';
+    next(error);
+  }
+}
+
+// Replaces Express's default handler, which logs the whole error object. For a
+// bad body that object carries the body itself, password and all. Log only the
+// fields listed here: a client error's message can quote the body too, so the
+// stack (which starts with the message) is kept for server errors alone.
+// eslint-disable-next-line no-unused-vars
+function errorHandler(error, req, res, next) {
+  const claimed = error?.status || error?.statusCode;
+  const status = claimed >= 400 && claimed < 600 ? claimed : 500;
+
+  console.error(JSON.stringify({
+    name: error?.name,
+    type: error?.type,
+    status,
+    method: req.method,
+    path: req.originalUrl.split('?')[0].slice(0, 200),
+    stack: status >= 500 ? error?.stack : undefined
+  }));
+
+  // Too late to answer. Passing it on would reach the default handler's log.
+  if (res.headersSent) return res.destroy();
+
+  let message = 'Server error';
+  if (status < 500) {
+    message = REQUEST_ERROR_MESSAGES[status] || (error.type ? 'Invalid request body' : 'Bad request');
+  }
+  if (error?.headers) res.set(error.headers);
+  res.status(status).json({ error: message });
+}
+
 function registerApi(app) {
   // Global middleware is intentionally kept minimal here so route handlers remain explicit.
   //
@@ -113,7 +161,7 @@ function registerApi(app) {
     origin: allowedOrigins.length ? allowedOrigins : true,
     credentials: true
   }));
-  app.use(express.json());
+  app.use(parseJsonBody);
 
   // Card lookups/images are served from the local SQLite mirror (card-database/), never
   // proxied live to db.ygoprodeck.com -- keeps the running app off the public API entirely.
@@ -143,6 +191,9 @@ function registerApi(app) {
   const sendServerError = (res, error) => {
     if (error instanceof TournamentVersionConflictError) {
       return res.status(409).json({ error: error.message });
+    }
+    if (error.status === 400) {
+      return res.status(400).json({ error: 'Bad request' });
     }
     return res.status(500).json({ error: 'Server error' });
   };
@@ -1006,7 +1057,13 @@ function registerApi(app) {
     return rawCookie.split(';').reduce((acc, pair) => {
       const [rawName, ...rest] = pair.trim().split('=');
       if (!rawName) return acc;
-      acc[rawName] = decodeURIComponent(rest.join('='));
+      try {
+        acc[rawName] = decodeURIComponent(rest.join('='));
+      } catch (error) {
+        // A broken percent code is the client's mistake, not a server error.
+        error.status = 400;
+        throw error;
+      }
       return acc;
     }, {});
   };
@@ -2631,6 +2688,8 @@ function registerApi(app) {
     }
   });
 
+  // Keep last: it only catches errors from the middleware and routes above it.
+  app.use(errorHandler);
 }
 
-module.exports = { registerApi };
+module.exports = { registerApi, errorHandler };

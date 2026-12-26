@@ -10,6 +10,7 @@
  */
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const util = require('node:util');
 const express = require('express');
 const request = require('supertest');
 const dynalite = require('dynalite');
@@ -1051,4 +1052,131 @@ test('dl exclusives: the checked in list is well formed and matches the test fix
       assert.deepEqual(real[field], fixtureCard[field], `${fixtureCard.name}.${field} drifted from the fixture`);
     }
   }
+});
+
+// Error log tests (D021). Express only logs errors outside its test env, so these
+// build a second app set to production and capture what reaches the console.
+function buildProductionApp() {
+  const prodApp = express();
+  prodApp.set('env', 'production');
+  registerApi(prodApp);
+  return prodApp;
+}
+
+function captureLog(t) {
+  const lines = [];
+  for (const method of ['error', 'warn', 'log']) {
+    t.mock.method(console, method, (...args) => lines.push(util.format(...args)));
+  }
+  // Express logs on setImmediate, so give it a turn before reading.
+  return async () => {
+    await new Promise((resolve) => setImmediate(resolve));
+    return lines.join('\n');
+  };
+}
+
+const postLogin = (target, body, headers = { 'Content-Type': 'application/json' }) => request(target)
+  .post('/api/auth/login?next=QUERYSECRET')
+  .set(headers)
+  .send(body);
+
+test('error log: a malformed login leaves no part of its body in the log', async (t) => {
+  const prodApp = buildProductionApp();
+  const readLog = captureLog(t);
+
+  const response = await postLogin(prodApp, '{"email":"someone@example.com","password":"FAKEPASS123",}');
+  const log = await readLog();
+
+  assert.equal(response.status, 400);
+  assert.deepEqual(response.body, { error: 'Invalid request body' });
+  for (const secret of ['FAKEPASS123', 'someone@', 'password', 'QUERYSECRET']) {
+    assert.ok(!log.includes(secret), `log holds ${secret}: ${log}`);
+  }
+  assert.deepEqual(JSON.parse(log), {
+    name: 'SyntaxError',
+    type: 'entity.parse.failed',
+    status: 400,
+    method: 'POST',
+    path: '/api/auth/login'
+  });
+});
+
+test('error log: a 90 KB malformed body adds under 2 KB', async (t) => {
+  const prodApp = buildProductionApp();
+  const readLog = captureLog(t);
+
+  const response = await postLogin(prodApp, `{${'A'.repeat(90000)}`);
+  const log = await readLog();
+
+  assert.equal(response.status, 400);
+  assert.ok(Buffer.byteLength(log) < 2048, `logged ${Buffer.byteLength(log)} bytes`);
+  assert.ok(!log.includes('AAAA'));
+});
+
+test('error log: rejected bodies keep their status and get a JSON answer', async (t) => {
+  const prodApp = buildProductionApp();
+  const readLog = captureLog(t);
+  const json = 'application/json';
+  const cases = [
+    ['{"email":', { 'Content-Type': json }, 400, 'Invalid request body'],
+    [`{"email":"${'x'.repeat(101 * 1024)}"}`, { 'Content-Type': json }, 413, 'Request body too large'],
+    ['{}', { 'Content-Type': `${json}; charset=nope` }, 415, 'Unsupported request format'],
+    ['{}', { 'Content-Type': json, 'Content-Encoding': 'wat' }, 415, 'Unsupported request format'],
+    ['{}', { 'Content-Type': ';;;' }, 400, 'Invalid request body']
+  ];
+
+  for (const [body, headers, status, error] of cases) {
+    const response = await postLogin(prodApp, body, headers);
+    assert.equal(response.status, status, JSON.stringify(headers));
+    assert.deepEqual(response.body, { error }, JSON.stringify(headers));
+  }
+
+  assert.ok(!(await readLog()).includes('    at '), 'client errors need no stack');
+});
+
+test('error log: a cookie with a broken percent code gets 400, not 500', async (t) => {
+  const prodApp = buildProductionApp();
+  const readLog = captureLog(t);
+
+  const me = await request(prodApp).get('/api/auth/me').set('Cookie', 'tcg_access=%zzCOOKIESECRET');
+  assert.equal(me.status, 400);
+  assert.deepEqual(me.body, { error: 'Bad request' });
+
+  const logout = await request(prodApp).post('/api/auth/logout').set('Cookie', 'tcg_refresh=%zzCOOKIESECRET');
+  assert.equal(logout.status, 400);
+  assert.ok((logout.headers['set-cookie'] || []).some((c) => c.startsWith('tcg_refresh=;')), 'logout still clears the cookie');
+
+  assert.ok(!(await readLog()).includes('COOKIESECRET'));
+});
+
+test('error log: a real server error is logged with its stack and hides it from the answer', async (t) => {
+  const prodApp = buildProductionApp();
+  const client = request.agent(prodApp);
+  const registered = await client
+    .post('/api/auth/register')
+    .send({ username: 'logowner', email: 'logowner@example.com', password: 'secret123' });
+  const cookie = registered.headers['set-cookie'].map((c) => c.split(';')[0]).join('; ');
+
+  // The first lookup is the auth check; the second, inside the route, blows up.
+  const usersRepo = require('../server/models/users');
+  const findById = usersRepo.findById;
+  let calls = 0;
+  t.mock.method(usersRepo, 'findById', async (id) => {
+    calls += 1;
+    if (calls === 1) return findById.call(usersRepo, id);
+    throw Object.assign(new Error('database unavailable'), { body: 'ATTACHEDSECRET' });
+  });
+  const readLog = captureLog(t);
+
+  const response = await request(prodApp).get('/api/auth/me').set('Cookie', cookie);
+  const log = await readLog();
+
+  assert.equal(response.status, 500);
+  assert.deepEqual(response.body, { error: 'Server error' });
+  const entry = JSON.parse(log);
+  assert.equal(entry.name, 'Error');
+  assert.equal(entry.status, 500);
+  assert.equal(entry.path, '/api/auth/me');
+  assert.match(entry.stack, /database unavailable\n\s+at /);
+  assert.ok(!log.includes('ATTACHEDSECRET'), 'only the listed fields may be logged');
 });
