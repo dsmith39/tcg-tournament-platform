@@ -152,3 +152,39 @@ test('every damaging move runs for every Pokémon without throwing', () => {
   }
   for (const id of Object.keys(data.moves)) core.damage(calc, set('Garchomp'), set('Rillaboom'), id);
 });
+
+// Last Respects is 50 power, plus 50 for every fainted ally. The expected rolls
+// come from the published damage formula written out here, not from the engine.
+test('Last Respects gains 50 power for every fainted ally', () => {
+  const user = set('Basculegion'), target = set('Rillaboom');
+  const attack = core.statsOf(core.findSpecies('Basculegion'))[1];
+  const defense = core.statsOf(core.findSpecies('Rillaboom'))[2];
+  const halfDown = (value) => Math.ceil(value - 0.5);
+  const expected = (power) => {
+    const base = Math.floor(Math.floor((22 * power * attack) / defense) / 50) + 2;
+    return [85, 100].map((roll) => halfDown((Math.floor((base * roll) / 100) * 6144) / 4096));
+  };
+  assert.deepEqual(expected(50), [34, 42]);
+  for (const [fallen, power] of [[0, 50], [1, 100], [2, 150], [3, 200], [5, 300]]) {
+    const result = core.damage(calc, { ...user, fallen }, target, 'Last Respects');
+    assert.deepEqual([result.low, result.high], expected(power), `${fallen} fainted`);
+    if (fallen) assert.match(result.notes.join(' '), new RegExp(`${power} power`), `${fallen} fainted`);
+    else assert.deepEqual(result.notes, []);
+  }
+});
+
+test('fainted allies changes nothing but Last Respects and Supreme Overlord', () => {
+  const target = set('Garchomp');
+  // Recorded from main before the Last Respects fix.
+  [[61, 73], [67, 81], [73, 87], [79, 94], [85, 102], [93, 109]].forEach((expected, fallen) => {
+    const result = core.damage(calc, set('Kingambit', { ability: 'Supreme Overlord', fallen }), target, 'Iron Head');
+    assert.deepEqual([result.low, result.high], expected, `Supreme Overlord, ${fallen} fainted`);
+  });
+  const rolls = (move, fallen) => {
+    const result = core.damage(calc, set('Basculegion', { fallen }), target, move);
+    return result && [result.low, result.high];
+  };
+  for (const id of Object.keys(data.moves)) {
+    if (id !== 'lastrespects') assert.deepEqual(rolls(id, 5), rolls(id, 0), id);
+  }
+});

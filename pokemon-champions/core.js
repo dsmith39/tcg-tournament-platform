@@ -277,12 +277,21 @@
       const source = build(attacker), target = build(defender);
       if (!source || !target) return null;
 
+      // The engine counts fainted allies for Supreme Overlord but not for Last
+      // Respects, so its power is worked out here. Five is the most a team can lose.
+      let power = move.power;
+      const fallen = Math.max(0, Math.min(5, Math.floor(Number(attacker.fallen)) || 0));
+      if (toId(move.name) === 'lastrespects' && fallen) {
+        power = move.power * (1 + fallen);
+        notes.push(`${move.name} is at ${power} power with ${fallen} fainted ${fallen === 1 ? 'ally' : 'allies'}.`);
+      }
+
       const known = generation.moves.get(toId(move.name));
       const options = { isCrit: !!field.crit };
       if (!known) {
         options.overrides = { name: move.name, basePower: move.power, type: move.type, category: move.category, flags: move.flags || {}, priority: move.priority, target: move.target };
         notes.push(`The calculator doesn't know ${move.name}, so this is its plain power and type only.`);
-      } else if (move.power > 1 && known.basePower !== move.power) options.overrides = { basePower: move.power };
+      } else if (power > 1 && known.basePower !== power) options.overrides = { basePower: power };
 
       const result = calc.calculate(generation, source, target, new calc.Move(generation, move.name, options), new calc.Field({
         gameType: field.format === 'singles' ? 'Singles' : 'Doubles',

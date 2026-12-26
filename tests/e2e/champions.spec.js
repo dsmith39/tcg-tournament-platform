@@ -188,3 +188,38 @@ test('no page scrolls sideways on a phone', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(360);
   }
 });
+
+// Phone and desktop, in both themes.
+const SCREENS = [];
+for (const [device, width, height] of [['phone', 390, 844], ['desktop', 1280, 800]]) {
+  for (const theme of ['light', 'dark']) SCREENS.push({ device, width, height, theme });
+}
+
+async function useScreen(page, { width, height, theme }) {
+  await page.setViewportSize({ width, height });
+  await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
+}
+
+async function expectNoSidewaysScroll(page, width) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+}
+
+for (const screen of SCREENS) {
+  test(`Last Respects shows its raised power on a ${screen.device}, ${screen.theme}`, async ({ page }) => {
+    await useScreen(page, screen);
+    await page.goto('/champions/damage');
+    await page.locator('#atk-species').fill('Basculegion');
+    await page.locator('#atk-species').press('Tab');
+    await page.locator('#def-species').fill('Rillaboom');
+    await page.locator('#def-species').press('Tab');
+    await page.locator('#champ-move').selectOption('Last Respects');
+    const result = page.locator('#champ-result');
+    await expect(result).toContainText('34 to 42 of');
+    await expect(result).not.toContainText('power with');
+    await page.locator('#atk-fallen').fill('3');
+    await page.locator('#atk-fallen').press('Tab');
+    await expect(result).toContainText('Last Respects is at 200 power with 3 fainted allies.');
+    await expect(result).not.toContainText('34 to 42 of');
+    await expectNoSidewaysScroll(page, screen.width);
+  });
+}
