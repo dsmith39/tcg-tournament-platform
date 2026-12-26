@@ -198,10 +198,38 @@ async function openNewDeck(page, game = 'ygo-tcg') {
 }
 
 const feedback = (page) => page.locator('#deck-card-feedback');
-const warningToast = (page) => page.locator('#notification-toast-stack .notification-toast.warning');
+
+// A toast leaves the page about 3 seconds after it appears, so on a slow
+// machine a locator can look for it too late. This logs each toast at the
+// moment the app shows it (the `show` class), and the log outlives the toast.
+// Call it before the first page.goto.
+async function recordToasts(page) {
+  await page.addInitScript(() => {
+    const seen = new WeakSet();
+    window.__shownToasts = [];
+    new MutationObserver(() => {
+      document.querySelectorAll('#notification-toast-stack .notification-toast.show').forEach((toast) => {
+        if (seen.has(toast)) return;
+        seen.add(toast);
+        window.__shownToasts.push({ warning: toast.classList.contains('warning'), text: toast.textContent });
+      });
+    }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+  });
+}
+
+// Text of the first warning toast shown since the page loaded, or ''.
+const firstWarningToast = (page) => page.evaluate(
+  () => window.__shownToasts.find((toast) => toast.warning)?.text ?? ''
+);
+
+// On a busy machine the card lookups in an import can take longer than the
+// default 10 seconds, so both tests wait longer for the deck count.
+const IMPORT_TIMEOUT = { timeout: 60_000 };
 
 test('text import names the tokens it could not resolve and keeps them', async ({ page }) => {
+  test.slow();
   await setup(page);
+  await recordToasts(page);
   page.on('dialog', async (dialog) => {
     if (dialog.type() === 'prompt') {
       await dialog.accept('#main\nDark Magician\nNot A Real Card\nMaxx C\n46986415\n99999999\n#extra\n!side\n');
@@ -212,20 +240,22 @@ test('text import names the tokens it could not resolve and keeps them', async (
   await openNewDeck(page);
 
   await page.getByRole('button', { name: 'Import Text List' }).click();
-  await expect(page.locator('#deck-count-main')).toHaveText('5');
+  await expect(page.locator('#deck-count-main')).toHaveText('5', IMPORT_TIMEOUT);
 
   await expect(feedback(page)).toContainText('Not A Real Card');
   await expect(feedback(page)).toContainText('99999999');
   await expect(feedback(page)).not.toContainText('Dark Magician');
   await expect(feedback(page)).not.toContainText('Maxx');
-  await expect(warningToast(page).first()).toContainText('Not A Real Card');
+  await expect.poll(() => firstWarningToast(page)).toContain('Not A Real Card');
 
   // The alternate art passcode resolved to its card.
   await expect(page.locator('#deck-builder-main-monster')).toContainText('Dark Magician');
 });
 
 test('.ydk import names the passcodes it could not resolve, and saves resolved alternate arts by name', async ({ page }) => {
+  test.slow();
   const { state } = await setup(page);
+  await recordToasts(page);
   page.on('dialog', (dialog) => dialog.accept());
   await openNewDeck(page);
 
@@ -235,11 +265,11 @@ test('.ydk import names the passcodes it could not resolve, and saves resolved a
     mimeType: 'text/plain',
     buffer: Buffer.from(ydk, 'utf8')
   });
-  await expect(page.locator('#deck-count-main')).toHaveText('40');
+  await expect(page.locator('#deck-count-main')).toHaveText('40', IMPORT_TIMEOUT);
 
   await expect(feedback(page)).toContainText('99999999');
   await expect(feedback(page)).not.toContainText('36996508');
-  await expect(warningToast(page).first()).toContainText('99999999');
+  await expect.poll(() => firstWarningToast(page)).toContain('99999999');
   await expect(page.locator('#deck-builder-main-monster')).toContainText('Dark Magician');
 
   // Saved by name: the alternate art never reaches the stored deck as a number.
