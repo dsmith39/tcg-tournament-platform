@@ -362,7 +362,7 @@ window.Champions = (function () {
         const over = [battle.atk, battle.def].filter((side) => core.spTotal(side.sp) > core.SP_TOTAL).map((side) => `${side.species} has more than ${core.SP_TOTAL} Stat Points, so this set isn't legal.`);
         const badItems = [battle.atk, battle.def].filter((side) => side.item && !core.findItem(side.item)).map((side) => `${side.item} isn't a Champions item, so it isn't counted.`);
         $('champ-result').innerHTML = result ? `
-            <p class="champ-matchup">${esc(battle.atk.species)}'s ${esc(battle.move)} into ${esc(battle.def.species)}</p>
+            <p class="champ-matchup">${esc(battle.atk.species)}'s ${esc(battle.move)}${result.raised ? ` (${result.raised})` : ''} into ${esc(battle.def.species)}</p>
             <p class="champ-damage">${range(result)}</p>
             <p>${result.high ? `${result.low} to ${result.high} of ${result.maxHp} HP${result.ko ? `, ${esc(result.ko)}` : ''}.${result.spread ? ' Includes the spread damage cut.' : ''}` : `${esc(battle.def.species)} takes nothing from this.`}</p>
             ${[...over, ...badItems, ...hints, ...result.notes].map((note) => `<p class="champ-note">${esc(note)}</p>`).join('')}` : 'Pick a move that does damage.';

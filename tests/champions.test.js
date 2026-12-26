@@ -168,8 +168,7 @@ test('Last Respects gains 50 power for every fainted ally', () => {
   for (const [fallen, power] of [[0, 50], [1, 100], [2, 150], [3, 200], [5, 300]]) {
     const result = core.damage(calc, { ...user, fallen }, target, 'Last Respects');
     assert.deepEqual([result.low, result.high], expected(power), `${fallen} fainted`);
-    if (fallen) assert.match(result.notes.join(' '), new RegExp(`${power} power`), `${fallen} fainted`);
-    else assert.deepEqual(result.notes, []);
+    assert.equal(result.raised, fallen ? `${power} power, ${fallen} fainted ${fallen === 1 ? 'ally' : 'allies'}` : '');
   }
 });
 

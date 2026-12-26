@@ -316,10 +316,11 @@
       // The engine counts fainted allies for Supreme Overlord but not for Last
       // Respects, so its power is worked out here. Five is the most a team can lose.
       let power = move.power;
+      let raised = '';
       const fallen = Math.max(0, Math.min(5, Math.floor(Number(attacker.fallen)) || 0));
       if (toId(move.name) === 'lastrespects' && fallen) {
         power = move.power * (1 + fallen);
-        notes.push(`${move.name} is at ${power} power with ${fallen} fainted ${fallen === 1 ? 'ally' : 'allies'}.`);
+        raised = `${power} power, ${fallen} fainted ${fallen === 1 ? 'ally' : 'allies'}`;
       }
 
       const known = generation.moves.get(toId(move.name));
@@ -339,7 +340,7 @@
       const maxHp = target.maxHP();
       const percent = (value) => Math.floor((value / maxHp) * 1000) / 10;
       return {
-        move, low, high, maxHp, lowPercent: percent(low), highPercent: percent(high),
+        move, raised, low, high, maxHp, lowPercent: percent(low), highPercent: percent(high),
         ko: high > 0 ? result.kochance(false).text : '', summary: high > 0 ? result.fullDesc('%', false) : '',
         spread: field.format !== 'singles' && ['allAdjacent', 'allAdjacentFoes'].includes(move.target), notes: [...new Set(notes)]
       };

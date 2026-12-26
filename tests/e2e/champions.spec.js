@@ -215,10 +215,11 @@ for (const screen of SCREENS) {
     await page.locator('#champ-move').selectOption('Last Respects');
     const result = page.locator('#champ-result');
     await expect(result).toContainText('34 to 42 of');
-    await expect(result).not.toContainText('power with');
+    await expect(result).not.toContainText(' power');
     await page.locator('#atk-fallen').fill('3');
     await page.locator('#atk-fallen').press('Tab');
-    await expect(result).toContainText('Last Respects is at 200 power with 3 fainted allies.');
+    // useInnerText: phones hide the result's small notes, so read only what shows.
+    await expect(result).toContainText('Last Respects (200 power, 3 fainted allies) into Rillaboom', { useInnerText: true });
     await expect(result).not.toContainText('34 to 42 of');
     await expectNoSidewaysScroll(page, screen.width);
   });
