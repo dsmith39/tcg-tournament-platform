@@ -188,3 +188,84 @@ test('no page scrolls sideways on a phone', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(360);
   }
 });
+
+// Phone and desktop, in both themes.
+const SCREENS = [];
+for (const [device, width, height] of [['phone', 390, 844], ['desktop', 1280, 800]]) {
+  for (const theme of ['light', 'dark']) SCREENS.push({ device, width, height, theme });
+}
+
+async function useScreen(page, { width, height, theme }) {
+  await page.setViewportSize({ width, height });
+  await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
+}
+
+async function expectNoSidewaysScroll(page, width) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+}
+
+for (const screen of SCREENS) {
+  test(`Last Respects shows its raised power on a ${screen.device}, ${screen.theme}`, async ({ page }) => {
+    await useScreen(page, screen);
+    await page.goto('/champions/damage');
+    await page.locator('#atk-species').fill('Basculegion');
+    await page.locator('#atk-species').press('Tab');
+    await page.locator('#def-species').fill('Rillaboom');
+    await page.locator('#def-species').press('Tab');
+    await page.locator('#champ-move').selectOption('Last Respects');
+    const result = page.locator('#champ-result');
+    await expect(result).toContainText('34 to 42 of');
+    await expect(result).not.toContainText(' power');
+    await page.locator('#atk-fallen').fill('3');
+    await page.locator('#atk-fallen').press('Tab');
+    // useInnerText: phones hide the result's small notes, so read only what shows.
+    await expect(result).toContainText('Last Respects (200 power, 3 fainted allies) into Rillaboom', { useInnerText: true });
+    await expect(result).not.toContainText('34 to 42 of');
+    await expectNoSidewaysScroll(page, screen.width);
+  });
+}
+
+for (const screen of SCREENS) {
+  test(`searches find forms by the names players use on a ${screen.device}, ${screen.theme}`, async ({ page }) => {
+    await useScreen(page, screen);
+    const link = (name) => page.getByRole('link', { name, exact: true });
+    await page.goto('/champions/dex');
+    for (const [typed, name] of [['Mega Garchomp', 'Garchomp-Mega'], ['Alolan Ninetales', 'Ninetales-Alola'],
+      ['Wash Rotom', 'Rotom-Wash'], ['Hisuian Arcanine', 'Arcanine-Hisui'], ['garch', 'Garchomp']]) {
+      await page.locator('#champ-dex-text').fill(typed);
+      await expect(page.locator('#champ-dex-table').getByRole('link', { name, exact: true })).toBeVisible();
+    }
+    await page.locator('#champ-dex-text').fill('Mega Garchomp');
+    await page.locator('#champ-dex-megas').uncheck();
+    await expect(page.locator('#champ-dex-count')).toHaveText('Nothing matches these filters.');
+    await page.locator('#champ-dex-text').fill('Koraidon');
+    await expect(page.locator('#champ-dex-count')).toContainText("isn't usable in this regulation");
+    await expectNoSidewaysScroll(page, screen.width);
+
+    await page.goto('/champions/speed');
+    // Base Speed from data.json, then the fastest possible at level 50.
+    for (const [typed, base] of [['Rotom-Wash', '86'], ['Slowking-Galar', '30'], ['Basculegion-F', '78']]) {
+      await page.locator('#champ-speed-text').fill(typed);
+      const row = page.locator('#champ-speed-table tbody tr').filter({ has: link(typed) });
+      await expect(row).toHaveCount(1);
+      await expect(row.locator('td').first()).toHaveText(base);
+    }
+    await page.locator('#champ-speed-text').fill('qqqq');
+    await expect(page.locator('#champ-speed-table')).toContainText('No Pokémon by that name.');
+    await expectNoSidewaysScroll(page, screen.width);
+  });
+}
+
+for (const screen of SCREENS) {
+  test(`the Pokédex shows Champions PP on a ${screen.device}, ${screen.theme}`, async ({ page }) => {
+    await useScreen(page, screen);
+    await page.goto('/champions/dex');
+    await page.getByRole('button', { name: 'Moves', exact: true }).click();
+    for (const [name, pp] of [['Rock Slide', '12'], ['Protect', '8'], ['Revival Blessing', '1']]) {
+      await page.locator('#champ-dex-text').fill(name);
+      const row = page.locator('#champ-dex-table tbody tr').filter({ has: page.getByRole('button', { name, exact: true }) });
+      await expect(row.locator('td').nth(4)).toHaveText(pp);
+    }
+    await expectNoSidewaysScroll(page, screen.width);
+  });
+}

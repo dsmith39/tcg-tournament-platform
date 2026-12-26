@@ -8,6 +8,12 @@
  * the operator runs this by hand and checks the JSON in. The live site only
  * ever reads the file.
  *
+ * PP comes from Showdown's Champions rules, data/mods/champions/scripts.ts in
+ * smogon/pokemon-showdown: base PP is capped at 20, and calculatePP returns
+ * `move.noPPBoosts ? move.pp : (move.pp / 5 + 1) * 4`. The import stops if that
+ * rule is gone or different. Serebii's Champions move pages are the second
+ * source: all 525 moves agreed with them on 2026-12-26.
+ *
  * Run it after every regulation change, and add the new regulation's dates to
  * REGULATIONS below first; the import refuses to write data it can't date.
  */
@@ -37,6 +43,23 @@ async function get(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(60000) });
   if (!response.ok) throw new Error(`${url} answered ${response.status}`);
   return response.text();
+}
+
+// Reads Showdown's rule rather than assuming it, without running their code.
+// Returns null where the rule gives no whole number, and the page then says the
+// PP isn't confirmed.
+function ppFrom(scripts) {
+  const code = String(scripts).replace(/\s+/g, '');
+  const cap = "if(this.data.Moves[i].pp>20){this.modData('Moves',i).pp=20;}";
+  const rule = 'calculatePP(move,ppUps){returnmove.noPPBoosts?move.pp:(move.pp/5+1)*4;}';
+  if (!code.includes(cap) || !code.includes(rule)) {
+    throw new Error('The Champions PP rule in Showdown\'s scripts.ts is missing or has changed. Read it and update ppFrom before importing.');
+  }
+  return (move) => {
+    const base = Math.min(move.pp, 20);
+    const pp = move.noPPBoosts ? base : (base / 5 + 1) * 4;
+    return Number.isInteger(pp) ? pp : null;
+  };
 }
 
 // Showdown's text files are plain string tables, so read them as text and never
@@ -82,11 +105,12 @@ function parseItems(source, tables, text) {
 
 async function runImport() {
   console.log('Fetching Pokémon Champions data from Pokémon Showdown...');
-  const [dexText, moveText, itemText, tableText, movesTs, itemsTs, abilitiesTs, formats] = await Promise.all([
+  const [dexText, moveText, itemText, tableText, movesTs, itemsTs, abilitiesTs, formats, scripts] = await Promise.all([
     get(`${PLAY}/pokedex.json`), get(`${PLAY}/moves.json`), get(`${PLAY}/items.js`), get(`${PLAY}/teambuilder-tables.js`),
     get(`${REPO}/data/text/moves.ts`), get(`${REPO}/data/text/items.ts`), get(`${REPO}/data/text/abilities.ts`),
-    get(`${REPO}/config/formats.ts`)
+    get(`${REPO}/config/formats.ts`), get(`${REPO}/data/mods/champions/scripts.ts`)
   ]);
+  const championsPP = ppFrom(scripts);
 
   const regulation = formats.match(/\[Gen 9 Champions\] VGC \d+ Reg (M-[A-Z])/)?.[1];
   if (!REGULATIONS[regulation]) {
@@ -107,7 +131,7 @@ async function runImport() {
     if (move.isNonstandard) continue;
     moves[id] = {
       name: move.name, type: move.type, category: move.category, power: move.basePower,
-      accuracy: move.accuracy === true ? 0 : move.accuracy, pp: move.pp, priority: move.priority,
+      accuracy: move.accuracy === true ? 0 : move.accuracy, pp: championsPP(move), priority: move.priority,
       target: move.target, desc: moveDesc[id] || '', ...(move.flags?.contact && { contact: 1 }),
       // The calculator needs these for the few moves it doesn't list itself.
       ...(!generation.moves.get(id) && { flags: move.flags || {} })
@@ -177,7 +201,11 @@ async function runImport() {
   console.log(`Regulation ${regulation}: wrote ${counts[0]} Pokémon and forms, ${counts[1]} moves, ${counts[2]} items, ${Object.keys(abilities).length} abilities.`);
 }
 
-runImport().catch((error) => {
-  console.error(error.message);
-  process.exit(1);
-});
+module.exports = { ppFrom };
+
+if (require.main === module) {
+  runImport().catch((error) => {
+    console.error(error.message);
+    process.exit(1);
+  });
+}
