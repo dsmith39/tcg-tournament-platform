@@ -417,13 +417,13 @@ p {
    that sits on them. */
 body.dark-mode nav button:hover,
 body.dark-mode .theme-toggle:hover,
-body.dark-mode .btn.secondary,
+body.dark-mode .btn.secondary:not(.active),
 body.dark-mode .format-btn.active,
 body.dark-mode .format-btn:hover {
     color: #c7d2fe;
 }
 
-body.dark-mode .btn.secondary {
+body.dark-mode .btn.secondary:not(.active) {
     border-color: #818cf8;
 }
 
@@ -991,6 +991,14 @@ textarea:focus {
     background-color: var(--card-bg);
 }
 
+/* The dark tint is too close to the card to work as a focus ring. */
+body.dark-mode input:focus,
+body.dark-mode select:focus,
+body.dark-mode textarea:focus {
+    border-color: #a5b4fc;
+    box-shadow: 0 0 0 4px #6366f1;
+}
+
 .loading {
     cursor: progress;
 }
@@ -1034,6 +1042,10 @@ textarea:focus {
     border: 4px solid var(--primary-light);
     border-top-color: var(--primary-color);
     animation: spin 0.9s linear infinite;
+}
+
+body.dark-mode .loading-spinner {
+    border-top-color: #a5b4fc;
 }
 
 body.loading .loading-screen {
