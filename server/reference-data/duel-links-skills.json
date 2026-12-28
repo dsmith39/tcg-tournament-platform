@@ -40,8 +40,18 @@
     "rush": false
   },
   {
+    "name": "A Shining Miracle Arrives",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n 1: During this Duel, you can only Normal or Special Summon \"Crimson Dragon\", WIND Dragon Synchro Monsters, \"Stardust\" monsters, and Tuners.\n2: Return 2 cards from your hand to your Deck, including a Level 1 LIGHT monster with 0 ATK and DEF. Play 2 Level 4 \"Stardust\" monsters from your Deck, and Set up to 2 Spell/Trap Cards that mention \"Stardust Dragon\" from your Deck to your field.\n3: If you control \"Stardust Dragon\", or your opponent controls a monster, choose up to 3 Level 1 LIGHT Dragon monsters from your Deck. Add 1 of them to your hand and send the rest to the Graveyard.",
+    "rush": false
+  },
+  {
     "name": "A Trick up the Sleeve",
     "description": "Your starting hand will include 1 level 7 or higher DARK Spellcaster-Type monster, randomly selected from your Deck. This Skill will not activate if your Deck does not contain any Level 7 DARK Spellcaster-Type monsters. You cannot Special Summon effect monsters during your first turn.",
+    "rush": false
+  },
+  {
+    "name": "A World of Ice and Water",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: Any effect damage your cards would inflict to your opponent becomes 0, except for effect damage from \"Icejade Curse\".\n2: Reveal 1 Level 7 WATER Tuner in your hand and send 1 card from your hand to the Graveyard. Add up to 2 \"Icejade\" cards from your Deck to your hand. Then, Set 1 \"Icejade Cenote Enion Cradle\" from outside your Deck to your field.\n3: If there is a Level 10 Synchro Monster on the field or your opponent controls a monster, choose 1 \"Icejade\" monster from your Deck that does not have the same name as any monster you control, and play it in face-down Defense Position. (Its battle position can be changed.) Then, Set 1 \"Icejade\" Spell/Trap Card from your hand or Deck to your field. (This card can be activated the same turn.)",
     "rush": false
   },
   {
@@ -66,7 +76,7 @@
   },
   {
     "name": "Activated Wyrm of Black Metal",
-    "description": "[REQUIREMENT] From turn 2 onward, reveal 1 \"Destructor Wyrm Bakhamut\" or \"Destructor Soldier Helmet\" from your hand if all of the monsters in your Deck are Wyrm Type monsters.\n[EFFECT] Add up to 2 cards from your Deck or Graveyard to your hand (either Level 8 monsters, monsters with 400 or less DEF, \"Fusion\", Field Spell Cards, or Equip Spell Cards), then send 1 card from your hand to the Graveyard.",
+    "description": "[REQUIREMENT] From turn 2 onward, reveal 1 \"Destructor Wyrm Bakhamut\" or \"Destructor Soldier Helmet\" from your hand if all of the monsters in your Deck are Wyrm Type monsters.\n[EFFECT] Add up to 2 cards from your Deck or Graveyard to your hand, from among Level 8 monsters, monsters with 400 DEF, \"Fusion\", Field Spell Cards, and Equip Spell Cards. Then, send 1 card from your hand to the Graveyard.",
     "rush": true
   },
   {
@@ -92,6 +102,11 @@
   {
     "name": "All for the Barian World!",
     "description": "This Skill's first effect can be used if your Deck (excluding the Extra Deck) contains 5 or more \"Star Seraph\" monsters.\n 1: Can be used before your normal draw if your opponent controls a card. One of the cards from your normal draw this turn will be a random \"Star Seraph\" monster from your Deck.",
+    "rush": false
+  },
+  {
+    "name": "All-Consuming Darkness",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: Any effect damage your cards would inflict to your opponent becomes 0, except for effect damage from \"Yubel\" cards.\n2: Reveal 1 \"Yubel\" monster in your hand and shuffle 1 card from your hand into the Deck. Play 1 \"Yubel\" from your Deck in face-down Defense Position. (Its battle position can be changed.) Then add a total of 2 \"Yubel\", \"Nightmare Throne\", and/or cards that mention \"Yubel\" from your Deck to your hand.\n3: If \"Yubel\" is on the field, Set 1 \"Eternal Favorite\" from your Deck on your field. (This card can be activated the same turn.)",
     "rush": false
   },
   {
@@ -421,7 +436,7 @@
   },
   {
     "name": "Beasts from the Abyss",
-    "description": "You can only use this Skill's second and third effects once per Duel.\n1: You cannot Special Summon from the Extra Deck, except LIGHT or DARK monsters that are Level 8 or higher.\n2: Reveal 1 \"Bystial\" monster or 1 \"Blazing Cartesia, the Virtuous\" in your hand. Send 1 \"Fallen of Albaz\" from your Deck to the Graveyard, and add 1 \"Bystial\" monster and 1 monster that mentions \"Fallen of Albaz\", except \"Fallen of Albaz\", from your Deck to your hand.\n3: Can be activated if only your opponent controls a monster. Send 1 \"The Bystial Alba Los\" from outside your Deck to the Graveyard. Then, you can add 1 \"Bystial\" monster from your Deck to your hand.",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: You cannot Special Summon from the Extra Deck, except LIGHT or DARK monsters that are Level 8 or higher.\n2: Reveal 1 \"Bystial\" monster or 1 \"Blazing Cartesia, the Virtuous\" in your hand. Send 1 \"Fallen of Albaz\" from your Deck to the Graveyard, and add 1 monster that mentions \"Fallen of Albaz\", except \"Fallen of Albaz\", from your Deck to your hand.\n3: Can be activated if only your opponent controls a monster. Send 1 \"The Bystial Alba Los\" from outside your Deck to the Graveyard. Then, you can add 1 \"Bystial\" monster from your Deck to your hand.",
     "rush": false
   },
   {
@@ -455,8 +470,18 @@
     "rush": false
   },
   {
+    "name": "Black Chaos Rising",
+    "description": "[REQUIREMENT] Can be activated from turn 2 onward by revealing 1 monster with 1200 ATK/1500 DEF or 1400 ATK/1200 DEF in your hand if your constructed Deck contains no Level 5 or higher monsters other than \"Dark Magician\" and \"Dark Magician Girl\", and your constructed Extra Deck contains only Ritual Monsters.\n[EFFECT] Add up to 2 cards from your Deck to your hand, choosing from \"Black Magic Ritual\", \"Ceremonial Gate\", monsters with 1200 ATK/1500 DEF, and/or monsters with 1400 ATK/1200 DEF. Then, send 1 card from your hand to the Graveyard.",
+    "rush": true
+  },
+  {
     "name": "Black Dragon Rising",
     "description": "This Skill can be used if you have at least 7 Level 5 or higher monsters in your Deck.\n[REQUIREMENT] Can be activated on turn 2 onward by returning 1 card from your hand to the Deck.\n[EFFECT] Reveal 1 \"Black Dragon's Chick\" in your hand, and add 1 \"Red-Eyes Black Dragon\" from your Deck or Graveyard to your hand. Then, you can decrease the ATK of 1 face-up monster on your opponent's field by 400 until the end of the turn. Your Level 7 Effect Monsters cannot attack this turn.",
+    "rush": true
+  },
+  {
+    "name": "Black Hole Absorption",
+    "description": "[REQUIREMENT] Can be activated from turn 2 onward by revealing 1 monster in your hand if all monsters in your constructed Deck are Pyro Type and you Normal Summoned \"Cosmic String Noodryad\" this turn.\n[EFFECT] Add 1 Level 4 or lower monster or 1 \"Outer Space\" from your Deck to your hand.",
     "rush": true
   },
   {
@@ -605,6 +630,11 @@
     "rush": false
   },
   {
+    "name": "Bravery and Resolve Circuit",
+    "description": "You can only use this Skill's second effect once per turn.\n1: At the beginning of the Duel, add 1 \"Trickstar Fusion\" to your Deck, and 1 \"Trickstar Band Sweet Guitar\" and 1 \"Trickstar Divaridis\" to your Extra Deck, all from outside your Deck.\n2: If you have \"Trickstar Divaridis\" on your field, add 1 \"Trickstar Fusion\" from your Deck to your hand.",
+    "rush": false
+  },
+  {
     "name": "Bright Adjuster",
     "description": "You can use this Skill's first effect twice per Duel.\n1: During your Main Phase, you can make 1 monster you control become a Level between 1 and 5 until the end of this turn. This turn, as long as that monster remains face-up on your field, you cannot Special Summon any monsters, except Synchro Monsters.",
     "rush": false
@@ -710,6 +740,11 @@
     "rush": true
   },
   {
+    "name": "Chaos MAX Dimension",
+    "description": "You can only use this Skill's first and second effects once per Duel if your Deck contains a total of 15 or more cards that are \"Blue-Eyes White Dragon\" or mention it.\n1: Reveal 1 \"Blue-Eyes\" monster or 1 Spell Card that mentions \"Blue-Eyes White Dragon\" from your hand and shuffle 1 card from your hand into the Deck. Play 1 \"Blue-Eyes White Dragon\" from your Deck in face-down Defense Position. (Its battle position can be changed.) Then add a total of 2 \"Blue-Eyes\" monsters and/or cards that mention \"Blue-Eyes White Dragon\" from your Deck to your hand, and add 1 \"Chaos Form\" from outside your Deck to your hand.\n2: If \"Blue-Eyes Chaos MAX Dragon\" is on the field or your opponent controls a monster, Set 2 Spell/Trap Cards that mention \"Blue-Eyes White Dragon\" from your Deck to your field. (These cards can be activated the same turn.) Then you can change 1 Attack Position monster on your opponent's field to Defense Position.",
+    "rush": false
+  },
+  {
     "name": "Chaos-Purifying Waterfall",
     "description": "You can use each of this Skill's second and third effects once per turn and twice per Duel. \n1: You cannot Normal or Special Summon monsters with a Level, except for Fish monsters. \n2: Shuffle 1 card from your hand into the Deck, then play 1 Level 3, 4, or 5 Fish monster in face-down Defense Position (its battle position can be changed), and add 1 Fish monster from your Deck to your hand. Then, send 1 \"Panther Shark\" and 1 \"Eagle Shark\" from outside of your Deck to the Graveyard. \n3: If you control \"Number 73: Abyss Splash\" or only your opponent controls a monster, take 1 \"Xyz\" Spell Trap Card or 1 \"Mystical Space Typhoon\" from your Deck, and either add it to your hand or send it to the Graveyard.",
     "rush": false
@@ -762,6 +797,11 @@
   {
     "name": "Climax Beat",
     "description": "This Skill can be used if the only monsters in your Deck are Psychic Type monsters with 2400 or less ATK.\n[REQUIREMENT] Can be activated during the turn on turn 2 onward when you have Normal Summoned a Level 2 monster.\n[EFFECT] Set 1 \"Climax Finale\" or \"Lullabind\" from your Deck or Graveyard in your Spell & Trap Zone. If your LP are 1000 or lower, you can gain 1000 LP.",
+    "rush": true
+  },
+  {
+    "name": "Climax Omega",
+    "description": "[REQUIREMENT] Can be activated from turn 2 onward by revealing 1 Level 7 or higher monster or a Normal Monster from your hand if all the monsters in your constructed Deck are Psychic Type and all of the Level 7 or higher monsters are \"Prima Guitarna the Shining Superstar\" and/or \"Esperade the Smashing Superstar\".\n[Effect] Add up to 2 monsters that are Level 1, 4, or 7 LIGHT Attribute monsters, Normal Monsters, and/or \"Fusion\" from your Deck or Graveyard to your hand. Then, send 1 card from your hand to the Graveyard.",
     "rush": true
   },
   {
@@ -905,6 +945,11 @@
     "rush": false
   },
   {
+    "name": "Cyber Style Successor",
+    "description": "You can only use this Skill's second effect once per Duel.\n1: At the beginning of the Duel, add 1 \"Cyber End Dragon\" to your Extra Deck. (You can only have at most 3 copies.)\n2: Can be used before your normal draw if your Life Points are at 3000 or below. One of the cards from your normal draw this turn will be a random LIGHT Machine monster from your Deck.",
+    "rush": false
+  },
+  {
     "name": "Cyberdark Style",
     "description": "Can be used each time your Life Points decrease by 1000. Return 1 card from your hand to your Deck; then, randomly add 1 'Cyberdark' monster from your Deck to your hand.",
     "rush": false
@@ -913,6 +958,11 @@
     "name": "Cybernetic Combat Customization",
     "description": "[REQUIREMENT] Can be activated from Turn 2 onwardif all of the monsters in your constructed Deck are Machine Type and none are Level 7.\n[EFFECT] 1 face-up monster on your field\nwith 1100/2100/2400 ATKgains700ATK until the end of this turn. You can shuffle 1 card from your hand into the Deck, and if you do, add 1 \"Proto-Cyber Dragon\" or \"Fusion\" from your Deck or Graveyard to your hand.",
     "rush": true
+  },
+  {
+    "name": "Cycle of Diversity",
+    "description": "You can use this Skill's first effect once per turn and twice per Duel.\n1: During your Main Phase, shuffle 3 monsters with different Types from your Graveyard and/or your banished monsters into the Deck, then draw 1 card.",
+    "rush": false
   },
   {
     "name": "Cynet Conversion",
@@ -931,7 +981,7 @@
   },
   {
     "name": "D/D Secondment",
-    "description": "You can only use this Skill's second and third effects once per Duel.\n1: At the beginning of the Duel, add Pendulum Zones to your field, and add 6 \"D/D/D\" monsters to your Extra Deck. During this Duel, you cannot Special Summon any monsters, except \"D/D\" monsters (excluding Special Summons from the Extra Deck).\n2: Reveal 1 Level 4 \"D/D\" Pendulum Monster from your hand, then take 2 \"D/D\" monsters from your Deck, add 1 of them to your hand, and send the other to your Graveyard.\n3: If your opponent controls a monster, send up to 2 \"D/D\" monsters from your Deck or Extra Deck to the Graveyard. Then, Set 1 \"D/D\" Trap Card or 1 \"Dark Contract\" Trap Card from your hand to your field. (This card can be activated the same turn.)",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: At the beginning of the Duel, add Pendulum Zones to your field, and add 6 \"D/D/D\" monsters to your Extra Deck. During your Main Phase, you can only Special Summon \"D/D\" monsters (excluding Special Summons from the Extra Deck).\n2: Reveal 1 Level 4 \"D/D\" Pendulum Monster from your hand, then take 2 \"D/D\" monsters from your Deck, add 1 of them to your hand, and send the other to your Graveyard.\n3: If your opponent controls a monster, send up to 2 \"D/D\" monsters from your Deck or Extra Deck to the Graveyard. Then, Set 1 \"D/D\" Trap Card or 1 \"Dark Contract\" Trap Card from your hand to your field. (This card can be activated the same turn.)",
     "rush": false
   },
   {
@@ -973,6 +1023,11 @@
     "name": "Dark Gaiastrike",
     "description": "This Skill can be used if all of the monsters with 1300 or more ATK in your Deck are Dragon Type monsters, and your Deck contains at most 1 LIGHT Attribute Level 6 or higher monster.\n[REQUIREMENT] During a turn you have Normal Summoned \"Illusion Strike Dragon Miragias\" or \"Steel Strike Dragon Metagias\".\n[EFFECT] Choose 1 DARK Attribute monster with 2500 ATK from your Deck and add it to your hand. Until the end of your next turn, the battle damage inflicted to your opponent by your Level 7 DARK Attribute monsters is halved.",
     "rush": true
+  },
+  {
+    "name": "Dark Grudge",
+    "description": "You can only use this Skill's second effect once per Duel.\n1: At the beginning of the Duel, add 1 \"Dark Necrofear\" to your Deck. (You can only have at most 3 copies.)\n2: Can be used before your normal draw if your Life Points are at 3000 or below. One of the cards from your normal draw this turn will be a random DARK Fiend monster from your Deck.",
+    "rush": false
   },
   {
     "name": "Dark Horizon",
@@ -1146,12 +1201,17 @@
   },
   {
     "name": "Destiny Draw: Divine Dragons",
-    "description": "[REQUIREMENT]\nCan be activated from turn 2 onward before your normal draw. (Twice per Duel if going first, thrice per Duel if going second.)\n[EFFECT]\nPlace 1 \"Eternity Ether Dragon\" from your Deck on top of your Deck. During the Draw Phase this turn, if you would draw until you have 5 cards for your normal draw, instead draw until you have 6 cards. This turn, if you Tribute Summon \"Eternity Ether Dragon\" in Attack Position, each monster on your field can be treated as 2 Tributes.",
+    "description": "[REQUIREMENT] Can be activated from turn 2 onward before your normal draw. (Once per Duel if going first, twice per Duel if going second.)\n[EFFECT] Place 1 \"Eternity Ether Dragon\" from your Deck on top of your Deck. During the Draw Phase this turn, if you would draw until you have 5 cards for your normal draw, instead draw until you have 6 cards. Once this turn, if you Tribute Summon \"Eternity Ether Dragon\" in Attack Position, each monster on your field can be treated as 2 Tributes.",
     "rush": true
   },
   {
     "name": "Destiny Draw: Divine Healing",
     "description": "You can only use this Skill's first and second effects once per Duel.\n1: Can be used before your normal draw. Gain 2000 LP. One of the cards from your normal draw this turn will be \"Injection Fairy Lily\", and you can Normal Summon 1 \"Injection Fairy Lily\" in addition to your Normal\nSummon/Set. \"Injection Fairy Lily\" can attack all monsters your opponent controls once each.\n2: Reveal 1 Fairy monster or EARTH monster from your hand, then either place that card on the bottom of your Deck or send it to the Graveyard. Then, draw 2 cards.",
+    "rush": false
+  },
+  {
+    "name": "Destiny Draw: Friendship and Bonds",
+    "description": "You can only use this Skill's first and second effects once per Duel.\n1: Can be used before your normal draw. Your normal draw this turn will be a \"Marincess\" monster from your Deck.\n2: Reveal 1 \"Marincess\" card in your hand and either place it on the bottom of your Deck or send it to the Graveyard. Then, draw 2 cards.",
     "rush": false
   },
   {
@@ -1167,6 +1227,11 @@
   {
     "name": "Destiny Draw: Kahyoreigetsu",
     "description": "This Skill's first effect can be used once per Duel.\n1: Can be used before your normal draw if your opponent controls a face-up monster with 2500 or more ATK. One of the cards from your normal draw this turn will be 1 Kahyoreigetsu from your Deck.",
+    "rush": false
+  },
+  {
+    "name": "Destiny Draw: Light My Way",
+    "description": "You can only use this Skill's first and second effects once per Duel.\n1: Can be used before your normal draw. Your normal draw this turn will be 1 Level 4 or lower Rokket monster or Quick Launch from your Deck.\n2: Reveal 1 of the following cards in your hand: 1 Level 4 or lower Rokket monster, Rapid Trigger, Heavy Interlock, or Double Interlock. Either place that card on the bottom of your Deck or send it to the Graveyard. Then, draw 2 cards.",
     "rush": false
   },
   {
@@ -1335,6 +1400,11 @@
     "rush": true
   },
   {
+    "name": "Dispatch Order! Rescue-ACE!",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: Any effect damage your card effects would inflict on your opponent becomes 0, and during your Main Phase, you can only Normal or Special Summon \"Rescue-ACE\" monsters (excluding Special Summons from the Extra Deck).\n2: Reveal 1 Level 6 or higher \"Rescue-ACE\" monster in your hand. Shuffle 1 card from your hand into your Deck, and add up to 2 \"Rescue-ACE\" cards from your Deck to your hand.\n3: If only your opponent controls a monster, play 1\n\"Rescue-ACE Hydrant\" from your hand or Deck, and Set 1\n\"Rescue-ACE\" Spell/Trap Card from your hand or Deck to your field. (This card can be activated the same turn.)",
+    "rush": false
+  },
+  {
     "name": "Divine Artifacts",
     "description": "At the beginning of the Duel, 1 \"Number 6: Chronomaly Atlandis\" is added to your Extra Deck. In addition, this effect can be used once per Duel. Reveal 1 \"Chronomaly\" monster in your hand and change the Level of all \"Chronomaly\" monsters on your field to the Level of the monster you revealed.",
     "rush": false
@@ -1356,8 +1426,13 @@
   },
   {
     "name": "Doom Ushering Gale",
-    "description": "You can only use this Skill's second and third effects once per Duel.\n1: You cannot Normal or Special Summon (excluding Special Summons from the Extra Deck) any monsters, except DARK Dragon monsters.\n2: Reveal 1 \"Rokket Loader\" or \"Boot Sector Launch\" from your hand and return 1 card from your hand to the Deck. Then, add up to 2 \"Rokket\" monsters, \"Absorouter Dragon\", and/or \"Quick Launch\" from your Deck to your hand.\n3: If you control \"Borrelend Dragon\", or if only your opponent controls a monster, play 1 \"Borrel\" monster with 3000 ATK from your Extra Deck or GY, or add 1 \"Red Reboot\" from outside your Deck to your hand.",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: During your Main Phase, you can only Normal or Special Summon DARK Dragon monsters (excluding Special Summons from the Extra Deck).\n2: Reveal 1 \"Rokket Loader\" or \"Boot Sector Launch\" from your hand and return 1 card from your hand to the Deck. Then, add up to 2 \"Rokket\" monsters, \"Absorouter Dragon\", and/or \"Quick Launch\" from your Deck to your hand.\n3: If you control \"Borrelend Dragon\", or if only your opponent controls a monster, play 1 \"Borrel\" monster with 3000 ATK from your Extra Deck or GY, or add 1 \"Red Reboot\" from outside your Deck to your hand.",
     "rush": false
+  },
+  {
+    "name": "Double Doom: IF Draw",
+    "description": "[REQUIREMENT] Can be activated from turn 2 onward before your normal draw if the only Level 5 or higher monsters in your constructed Deck are \"Illusion Strike Dragon Miragias\", \"Steel Strike Dragon Metagias\", and \"Multistrike Dragon Dragias\". (Twice per Duel if going first, three times per Duel if going second.)\n[EFFECT] Place 1 \"The Draco\" from your Deck on top of your Deck. During the Draw Phase this turn, if you would draw until you have 5 cards for your normal draw, instead draw until you have 6 cards. This turn, if you Tribute Summon a monster in Attack Position, each monster on your field can be treated as 2 Tributes.",
+    "rush": true
   },
   {
     "name": "Double Normal Summon",
@@ -1981,7 +2056,7 @@
   },
   {
     "name": "Full Metarion Script",
-    "description": "[REQUIREMENT] Can be activated from turn 2 onward if all of the monsters in your constructed Deck are LIGHT Attribute monsters with 500 or 2000 DEF, and if there are 2 or more different Level 10 monsters in your Extra Deck.\n[MULTI-CHOICE EFFECT]\n●Send 1 \"Imaginary Actor\" or \"Monster Reincarnation\" from your Deck to your Graveyard. (Each card once per Duel.)\n●Add 1 \"Fusion\" from your Deck or Graveyard to your hand. (Once per Duel.)",
+    "description": "[REQUIREMENT] Can be activated from turn 2 onward if all of the monsters in your constructed Deck are LIGHT Attribute monsters with 500 or 2000 DEF, and if there are 2 or more different Level 10 monsters in your Extra Deck.\n[MULTI-CHOICE EFFECT]\n● Send 1 \"Imaginary Actor\" or \"Monster Reincarnation\" from your Deck to your Graveyard. (Each card once per Duel.)\n● Add 1 \"Fusion\" from your Deck or Graveyard to your hand. (Twice per Duel)",
     "rush": true
   },
   {
@@ -2180,6 +2255,11 @@
     "rush": false
   },
   {
+    "name": "Goblin Bikers on a Rampage",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: Any effect damage your cards would inflict to your opponent becomes 0, and you can only Special Summon Xyz Monsters from your Extra Deck.\n2: Reveal 1 \"Goblin Biker Dugg Charger\" or \"Goblin Biker Grand Entrance\" in your hand. Add up to 2 \"Goblin Biker\" monsters from your Deck to your hand. Then, you can Set 1 \"Goblin Biker Grand Bash\" from your Deck to your field.\n3: If you control \"Goblin Biker Big Gabonga\" or only your opponent controls a monster, Set 1 \"Goblin Biker\" Trap Card from your Deck to your field. (This card can be activated the same turn.)",
+    "rush": false
+  },
+  {
     "name": "Going Undercover",
     "description": "Sneak 1 'Fortune Fairy' monster from your hand into your opponent's Deck. When your opponent draws that monster, send it to the Graveyard. This Skill can only be used once per Duel.",
     "rush": false
@@ -2375,6 +2455,16 @@
     "rush": true
   },
   {
+    "name": "Hello from a Shining Star",
+    "description": "[REQUIREMENT] Can be activated by shuffling 2 monsters from your Graveyard into your Deck if all monsters in your constructed Deck are Pyro Type.\n[EFFECT] Choose 1 face-up monster on your field. This turn, if you Tribute Summon \"Cosmic String Noodryad\" in Attack Position, you can treat the chosen monster as 2 Tributes.",
+    "rush": true
+  },
+  {
+    "name": "Here Comes the Queen!",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: At the beginning of the Duel, add 1 \"Metamorphosed Insect Queen\", 1 \"Pinch Hopper\", and 1 \"The Seal of Orichalcos\" to your Deck.\n2: Can be used before your normal draw. Your normal draw this turn will be 1 \"The Seal of Orichalcos\" from your Deck.\n3: Shuffle 1 Insect monster from your hand into the Deck. Add 1 \"Metamorphosed Insect Queen\" from your Deck to your hand, and play 1 \"Pinch Hopper\" from your Deck in face-up Defense Position.",
+    "rush": false
+  },
+  {
     "name": "HERO Alliance",
     "description": "During this Duel, you can Normal Summon/Set \"Elemental HERO Neos\" without Tributing.\nAlso, once per Duel, the following effect can be used the turn you have Normal Summoned \"Elemental HERO Neos.\" Add 1 \"Super Polymerization\" from your Deck, or 1 \"Polymerization,\" \"Miracle Contact,\" or \"Miracle Fusion\" from outside of your Deck to your hand. Then, send 2 of 6 different random \"Neo-Spacian\" monsters from outside of your Deck to the Graveyard, and add a \"Elemental HERO Divine Neos\" to the Extra Deck from outside of your Deck. \nThis Skill will only activate if you begin the Duel with a Deck that follows the conditions below:\n● Your Deck contains at least 10 \"HERO\" monsters, and no \"HERO\" monsters other than \"Elemental HERO\" monsters. \n● Your Extra Deck contains at least 5 Fusion Monsters and contains no Fusion Monsters other than \"Elemental HERO,\" \"Neos,\" or \"Neo-Spacian\" monsters.",
     "rush": false
@@ -2396,7 +2486,7 @@
   },
   {
     "name": "Hero's Awakening",
-    "description": "You can use this Skill's first and second effects once per Duel if your Deck contains a total of 10 or more cards that mention \"Adventurer Token\".\n1: Reveal 1 monster from your hand that mentions \"Adventurer Token\", then choose 1 card from your hand, and either send it to the GY or shuffle it back into the Deck. Then, add 2 monsters that mention \"Adventurer Token\" from your Deck to your hand.\n2: If you control an \"Adventurer Token\" and a monster that mentions \"Adventurer Token\", or if your opponent controls a monster, add 1 \"Curse of Aramatir\" from outside your Deck to your hand and Set 1 Trap Card that mentions \"Adventurer Token\" from outside your Deck. (This card can be activated the same turn.)",
+    "description": "You can use this Skill's second and third effects once per Duel if your Deck contains a total of 10 or more cards that mention \"Adventurer Token\".\n1: During this Duel, any effect damage your cards would inflict to your opponent becomes 0, except damage from \"Zaralaam the Dark Palace\" or cards that mention \"Adventurer Token\".\n2: Reveal 1 monster from your hand that mentions \"Adventurer Token\", then choose 1 card from your hand, and either send it to the GY or shuffle it back into the Deck. Then, add 2 monsters that mention \"Adventurer Token\" from your Deck to your hand.\n3: If you control an \"Adventurer Token\" and a monster that mentions \"Adventurer Token\", or if your opponent controls a monster, add 1 \"Curse of Aramatir\" from outside your Deck to your hand and Set 1 Trap Card that mentions \"Adventurer Token\" from outside your Deck. (This card can be activated the same turn.)",
     "rush": false
   },
   {
@@ -2455,6 +2545,11 @@
     "rush": true
   },
   {
+    "name": "I Have Nothing to Fear!",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: At the beginning of the Duel, add 1 \"Stardust Dragon\" and 1 \"Black Rose Dragon\" to your Extra Deck. (You can only have at most 3 copies of each card.) During this Duel, you can only Special Summon Synchro Monsters from your Extra Deck.\n2: Reveal 1 Plant monster in your hand. Add 1 \"Glow-Up Bulb\" from outside your Deck to your hand and draw 1 card. Then, discard 1 card from your hand.\n3: If you control \"Glow-Up Bulb\", return 1 card from your hand to your Deck and play 1 \"Witch of the Black Rose\" and 1 \"Rose Fairy\" from outside your Deck.",
+    "rush": false
+  },
+  {
     "name": "I Rule Over Every Dragon",
     "description": "Can be used when the only monsters on your field are 2 Dragon-Type LIGHT monsters.\nAll monsters on your field are set to Level 8 until the end of the turn.\nOn the turn you use this Skill, you can only Special Summon Rank 8/9 Dragon-Type LIGHT Xyz Monsters.\nIf you set a Deck that fulfills the following conditions and begin the Duel, this Skill can only be used once per duel.\n● Monsters in your Deck are only Dragon-Type monsters.\n● Monsters in your Extra Deck are only Dragon-Type Xyz Monsters.",
     "rush": false
@@ -2462,6 +2557,11 @@
   {
     "name": "I Was Quicker Than You",
     "description": "At the beginning of the Duel, recover the starting player's Life Points by 2000.",
+    "rush": false
+  },
+  {
+    "name": "I'll Show You Perfection!",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: At the start of your first turn, send 1 \"Cyber Dragon\" from your Deck to the Graveyard. During this Duel, any effect damage your cards would inflict to your opponent becomes 0.\n2: Reveal 1 \"Cyber Dragon\" or \"Cyber Jormungardr\" from your hand. Add up to 2 Level 2 or lower \"Cyber Dragon\" monsters from your Deck to your hand. Then, Set 1 \"Cybernetic Overflow\" from outside of your Deck to your field. (This card can be activated the same turn.)\n3: From turn 2 onward, add up to 3 \"Cyber Dragon\" from your Deck and/or Graveyard to your hand. During this Duel, unless you successfully Special Summon \"Cyber End Dragon\", you cannot activate the effects of Spell Cards other than \"Polymerization\" and \"Power Bond\".",
     "rush": false
   },
   {
@@ -2592,6 +2692,11 @@
   {
     "name": "Iron Call",
     "description": "Can only be used the next turn after you have activated \"Iron Call\". Return 1 Machine-Type monster from your hand to your Deck. Then, return \"Iron Call\" from your Graveyard to your hand. This Skill can only be used once per Duel.",
+    "rush": false
+  },
+  {
+    "name": "Ironclad Guardian's Domain",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: You cannot draw cards with card effects during the first turn of the Duel.\n2: During your Main Phase, if there are no monsters in your Graveyard, add 1 of 4 monsters from outside your Deck to your hand.\n3: If you control \"Guardian Eatos\" or your opponent controls a monster, add up to 2 Equip Spell Cards from your Deck to your hand.",
     "rush": false
   },
   {
@@ -2780,8 +2885,18 @@
     "rush": false
   },
   {
+    "name": "Light the Way to the Future",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: Any effect damage your cards would inflict to your opponent becomes 0, except for effect damage from cards that mention \"Shining Sarcophagus\".\n2: Reveal 1 Spellcaster monster that mentions \"Shining Sarcophagus\" from your hand. Add up to 2 cards from your Deck to your hand, choosing from \"Shining Sarcophagus\" and monsters that mention it. If only your opponent controls a card, you can also play 1 \"Silent Swordsman Zero\" from your hand or Deck.\n3: From turn 2 onward, send 1 \"Silent Swordsman Zero\" from your field to the Graveyard, then play 1 \"Silent Swordsman LV7\" from outside of your Deck in face-down Defense Position. (Its battle position can be changed.) If you control \"Shining Sarcophagus\", add 1 \"Silent Sword Slash\" from outside of your Deck to your hand.",
+    "rush": false
+  },
+  {
     "name": "Lightning Shift",
     "description": "This Skill can be used if the only monsters with 1400 or more ATK in your Deck are Spellcaster Type or Winged Beast Type.\n[REQUIREMENT] Can be activated during the turn you have Normal or Special Summoned a Level 7 or higher monster.\n[EFFECT] 1 face-up monster on your opponent's field becomes LIGHT Attribute until the end of the turn. If you have a face-up \"Lightning Voltcondor\" on your field, you can add 1 Level 4 or lower LIGHT Attribute Winged Beast Type monster from your Graveyard to your hand.",
+    "rush": true
+  },
+  {
+    "name": "Lightning Spark",
+    "description": "[REQUIREMENT] Can be activated from turn 2 onward by revealing 1 Level 7 LIGHT Attribute Winged Beast Type monster in your hand if all Level 7 monsters with 2100 or more ATK in your constructed Deck are Spellcaster Type, Winged Beast Type, or Thunder Type.\n[EFFECT] Add 1 \"Lightning Voltcondor\" from your Deck or Graveyard to your hand. This turn, if you Tribute Summon \"Lightning Voltcondor\" in Attack Position, you can treat a monster on your field as 2 Tributes. (Once per Duel.)",
     "rush": true
   },
   {
@@ -2946,12 +3061,12 @@
   },
   {
     "name": "Lyrilusc - Bird Humming",
-    "description": "You can only use this Skill's second and third effects once per Duel.\n1: You cannot Normal or Special Summon any monsters, except \"Lyrilusc\" monsters.\n2: Reveal 1 \"Lyrilusc\" monster in your hand, then send 1 \"Lyrilusc\" monster from your Deck to the Graveyard.\n3: If your opponent controls a monster, send 1 monster from your field to the Graveyard, then play 1 \"Lyrilusc\" monster from your Deck to your field in face-down Defense Position. (Its battle position can be changed.)",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: At the beginning of the Duel, add 1 \"Lyrilusc - Assembled Nightingale\" to your Extra Deck. During this Duel, you can only Normal or Special Summon \"Lyrilusc\" monsters.\n2: Reveal 1 \"Lyrilusc\" monster in your hand, then send 1 \"Lyrilusc\" monster from your Deck to the Graveyard.\n3: If your opponent controls a monster, send 1 monster from your field to the Graveyard, then play 1 \"Lyrilusc\" monster from your Deck to your field in face-down Defense Position. (Its battle position can be changed.)",
     "rush": false
   },
   {
     "name": "Lyrilusc - Rising Bird",
-    "description": "You can only use this Skill's second effect once per turn.\n1: You cannot Normal or Special Summon any monsters, except for Winged Beast monsters, and you cannot Special Summon any monsters from the Extra Deck, except for DARK or WIND Xyz Monsters.\n2: If your opponent has a card on their field or in their Graveyard, reveal 1 Rank 8 or lower Winged Beast Xyz Monster in your Extra Deck, and then the Levels of all \"Lyrilusc\" monsters you control become equal to the Rank that revealed monster had, until the end of this turn.",
+    "description": "You can only use this Skill's second effect once per turn.\n1: At the beginning of the Duel, add 1 \"Lyrilusc - Assembled Nightingale\" to your Extra Deck. During this Duel, you can only Normal or Special Summon Winged Beast monsters, and you can only Special Summon DARK or WIND Xyz Monsters from your Extra Deck.\n2: If your opponent has a card on their field or in their Graveyard, reveal 1 Rank 8 or lower Winged Beast Xyz Monster in your Extra Deck, and then the Levels of all \"Lyrilusc\" monsters you control become equal to the Rank that revealed monster had, until the end of this turn.",
     "rush": false
   },
   {
@@ -3027,6 +3142,11 @@
   {
     "name": "Majestic Light",
     "description": "Can be used by returning 1 Tuner monster in your hand to your Deck. Play 'Majestic Dragon' from your Deck. This Skill can only be used once per turn.",
+    "rush": false
+  },
+  {
+    "name": "Make a Miracle with Your Shining Wings!",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: At the beginning of the Duel, add 1 \"Elemental HERO Shining Flare Wingman\" and 1 \"Elemental HERO Shining Neos Wingman\" to your Extra Deck. (You can only have at most 3 copies of each card.)\n2: During your Main Phase, play 1 \"Elemental HERO Shining Flare Wingman\" from your Extra Deck.\n3: If you control \"Elemental HERO Shining Flare Wingman\", Set 1 \"Favorite Contact\" from outside your Deck to your field.",
     "rush": false
   },
   {
@@ -3260,6 +3380,11 @@
     "rush": true
   },
   {
+    "name": "Meteor Miracle Draw",
+    "description": "[REQUIREMENT] Can be activated from turn 2 onward before your normal draw. (Once per Duel if going first, twice per Duel if going second.)\n[EFFECT] Place 1 \"Fusion\" from your Deck or Graveyard on top of your Deck. In this Draw Phase, if you would draw until you have 5 cards for your normal draw, instead draw until you have 6 cards.",
+    "rush": true
+  },
+  {
     "name": "Middle Age Mechs",
     "description": "Activate the Continuous Spell 'Ancient Gear Castle' at the beginning of your first Turn.",
     "rush": false
@@ -3312,6 +3437,11 @@
   {
     "name": "Miracle Fusion Time!",
     "description": "Can be used if your Life Points decrease by 1000. instead of doing a normal draw, 'Miracle Fusion' is added to your hand from outside of your Deck. This Skill can only be used once per Duel.",
+    "rush": false
+  },
+  {
+    "name": "Miracle Neos Contact",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: At the beginning of the Duel, add 12 Fusion Monsters to your Extra Deck. During this Duel, you can only Special Summon \"Neos\", \"Elemental HERO\", and \"Neo-Spacian\" monsters, and you can activate \"Super Polymerization\" and \"Favorite Contact\" the turn they are Set.\n2: Reveal 1 \"Elemental HERO Spirit of Neos\" or \"Miracle Ejector\" from your hand. Add 1 \"Elemental HERO\" monster from your Deck and 1 \"Polymerization\" from outside of your Deck to your hand.\n3: If you control \"Elemental HERO Spirit of Neos\" or your opponent controls a monster, Set up to 1 \"Super Polymerization\" and up to 1 \"E - Emergency Call\" from your Deck to your field.",
     "rush": false
   },
   {
@@ -3368,6 +3498,11 @@
     "name": "My Counter Tactics",
     "description": "Can be used during your next turn after your opponent activates a Counter Trap Card or you take battle damage from an attack by your opponent. Select 1 \"Counter\" Counter Trap Card in your Graveyard and add it to your hand. Then, return 1 card from your hand to the Deck.\nThis Skill can only be used once per turn and twice per Duel.",
     "rush": false
+  },
+  {
+    "name": "My Flavors Will Tantalize Your Taste Buds!",
+    "description": "[REQUIREMENT] Can be activated by shuffling 1 card from your hand into your Deck if all monsters in your constructed Deck are Pyro Type. (Once per Duel.)\n[EFFECT] Increase the Level of 1 face-up monster on your field by 4 until the end of your opponent's next turn. Then, you can Set 1 \"Chashooting Star\" from your Deck in your Spell & Trap Zone.",
+    "rush": true
   },
   {
     "name": "My Monster Cards",
@@ -3465,6 +3600,11 @@
     "rush": false
   },
   {
+    "name": "New Gear",
+    "description": "You can only use this Skill's first effect twice per Duel.\n1: During your Main Phase, place 1 Equip Spell Card from your hand on the bottom of your Deck, then draw 1 card.",
+    "rush": false
+  },
+  {
     "name": "New Possibilities for Me and Aqua!",
     "description": "You can only use this Skill's second effect once per Duel.\n1: At the beginning of the Duel, add 1 \"Marincess Great Bubble Reef\" and 1 \"Marincess Coral Anemone\" to your Extra Deck. (You can only have at most 3 copies of each card.)\n2: If you control a Link Monster, play 1 \"Marincess\" monster from your Graveyard in face-up Defense Position.",
     "rush": false
@@ -3552,6 +3692,11 @@
   {
     "name": "Odd Number Level",
     "description": "Select 1 Level 1 or 3 monster you control, and triple its Level until the end of the turn. During the turn you use this Skill, you cannot Special Summon monsters other than Rank 9 Machine-Type Xyz Monsters.\nThis Skill can be used twice per Duel.",
+    "rush": false
+  },
+  {
+    "name": "Odd-Eyes Dimension Advent",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: At the beginning of the Duel, add Pendulum Zones to your field. During this Duel, effect damage your opponent takes from your cards other than \"Odd-Eyes\" cards becomes 0.\n2: Reveal 1 Level 6 or lower Spellcaster \"Performapal\" monster in your hand. Add 2 \"Odd-Eyes\" cards from your Deck to your hand. Then, Set 1 \"Sky Iris\" from outside your Deck to your field.\n3: If you have an \"Odd-Eyes\" Ritual Monster on your field, or if only your opponent has cards on their field, Set 1\n\"Spiral Flame Strike\" from outside your Deck.",
     "rush": false
   },
   {
@@ -3835,6 +3980,11 @@
     "rush": false
   },
   {
+    "name": "Plasmatic Model Upgrade",
+    "description": "[REQUIREMENT] Can be activated from turn 2 onward by revealing 1 \"Plasmatic Model Braun\", \"Plasmatic Model Risteler\", or \"Plasmatic Model Lenoir\" in your hand if all monsters in your constructed Deck are Thunder Type.\n[EFFECT] Add 1 \"Plasmatic Model Play\", \"Plasmatic Model Docking\", or \"Plasmatic Model Maintenance\" from your Deck or Graveyard to your hand. (Each card once per Duel.)",
+    "rush": true
+  },
+  {
     "name": "Poison Dragon's Starving Fangs",
     "description": "You can only use this Skill’s second effect once per Duel.\n1: At the beginning of the Duel, add 1 “Starving Venom\nFusion Dragon\" to your Extra Deck.\n2: Can be used before your normal draw if your LP are\n3000 or less. One of the cards from your normal draw this\nturn will be a random DARK Plant monster from your\nDeck.",
     "rush": false
@@ -3873,6 +4023,11 @@
     "name": "Power of the Tributed",
     "description": "When you successfully Tribute Summon 'The Winged Dragon of Ra', its ATK becomes the sum of the ATK of the Tributed monsters, and its DEF becomes the sum of the DEF of the Tributed monsters.",
     "rush": false
+  },
+  {
+    "name": "Power Rush",
+    "description": "[REQUIREMENT] From turn 2 onward, revealing 1 monster with 2500 ATK from your hand if all of the monsters in your constructed Deck are Level 7 or below LIGHT Attribute Machine Type monsters with either 1600 or less ATK or 2400 or more ATK, and either 200 DEF or 1600 or more DEF.\n[EFFECT] Add up to 2 monsters (max. 1 each) with 200 DEF from your Deck to your hand. Then, send 1 card from your hand to the Graveyard.",
+    "rush": true
   },
   {
     "name": "Power to Freeze Time",
@@ -3962,6 +4117,11 @@
   {
     "name": "Quick-Emulatelf",
     "description": "Can be used on turn 2 and onward, during a turn you have not activated a Trap Card. During this turn, you can Set and activate \"Altergeist Emulatelf\".\nIf you use this Skill, you can only activate 1 Trap Card and Special Summon 1 monster from your Extra Deck until the end of the turn. This Skill can only be used if you begin the Duel with a Deck that contains no Spell Cards and a Deck/Extra Deck that contains no monsters other than \"Altergeist\" monsters.",
+    "rush": false
+  },
+  {
+    "name": "Radiance of the Converging Stars",
+    "description": "You can only use this Skill's second effect once per Duel.\n1: At the beginning of the Duel, add 1 \"Shooting Majestic Star Dragon\" and 1 \"Stardust Dragon\" to your Extra Deck. (You can only have at most 3 copies of each card.)\n2: If \"Stardust Dragon\" is in the Extra Monster Zone, play 1 \"Majestic Dragon\" and 2 \"Stardust Xiaolong\" from outside your Deck.",
     "rush": false
   },
   {
@@ -4116,7 +4276,7 @@
   },
   {
     "name": "Requiem Contact",
-    "description": "[REQUIREMENT]\nCan be activated from turn 2 onward, if all of the monsters in your constructed Deck are DARK Attribute Galaxy Type monsters.\n[EFFECT]\nPlace 1 \"Voidvelg Requiem\" or Normal Monster from your Deck or Graveyard on top of your Deck. This turn, if you Tribute Summon \"Voidvelg Requiem\" in Attack Position, each monster on your field can each be treated as 2 Tributes. Then, you can draw 1 card. (Once per Duel.)",
+    "description": "[REQUIREMENT] Can be activated from turn 2 onward, if all of the monsters in your constructed Deck are DARK Attribute Galaxy Type monsters.\n[EFFECT] Place 1 \"Voidvelg Requiem\" from your Deck on top of your Deck. This turn, if you Tribute Summon \"Voidvelg Requiem\" in Attack Position, each monster on your field can be treated as 2 Tributes. Then, you can draw 1 card. (Once per Duel.)",
     "rush": true
   },
   {
@@ -4252,6 +4412,11 @@
   {
     "name": "Rush On - Chemicalized",
     "description": "[REQUIREMENT] Activated at the beginning of the Duel.\n[EFFECT] Add 1 \"Chemicalized Salamander\" to your Deck. (You can only have at most 3 copies.)",
+    "rush": true
+  },
+  {
+    "name": "Rush On - Cosmic String Noodryad",
+    "description": "[REQUIREMENT] Activated at the beginning of the Duel.\n[EFFECT] Add 1 \"Cosmic String Noodryad\" to your Deck. (You can only have at most 3 copies.)",
     "rush": true
   },
   {
@@ -4422,6 +4587,11 @@
   {
     "name": "Set - Climax Finale",
     "description": "[REQUIREMENT] Can be activated once per Duel.\n[EFFECT] Set 1 \"Climax Finale\" from your Deck or Graveyard in your Spell & Trap Zone.",
+    "rush": true
+  },
+  {
+    "name": "Set - Destructor Art - Total Destruction",
+    "description": "[REQUIREMENT] Once per Duel, if you have a face-up \"Destructor Wyrm Bakhamut\" monster on your field.\n[EFFECT] Set 1 \"Destructor Art - Total Destruction\" from your Deck or Graveyard in your Spell & Trap Zone.",
     "rush": true
   },
   {
@@ -4605,6 +4775,11 @@
     "rush": false
   },
   {
+    "name": "Sky Striker Awakening",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: At the beginning of the Duel, add 1 \"Sky Striker Mecha - Hornet Drones\" to your Deck and 1 each of 4 different \"Sky Striker Ace\" Link Monsters to your Extra Deck. (You can only have at most 3 copies of each card.)\n2: During your Main Phase, Set 1 \"Sky Striker Airspace - Area Zero\" from outside your Deck on your field.\n3: If you control \"Sky Striker Ace = Zero\" or your opponent controls a monster, Set 1 \"Sky Striker Mobilize - Engage!\" from your Deck on your field.",
+    "rush": false
+  },
+  {
     "name": "Sky Striker Mobilize - Contact",
     "description": "This Skill can be used if your Deck does not contain \"Sky Striker Mobilize - Engage!\".\n1: At the start of the Duel, add 2 \"Sky Striker Mobilize - Engage!\" to your Deck and 1 each of the 4 different kinds of \"Sky Striker Ace\" Link Monsters not already in your Extra Deck. During this Duel, you cannot Normal or Special Summon any monsters except for \"Sky Striker\" monsters (excluding Special Summons from the Extra Deck and the opponent's Graveyard).",
     "rush": false
@@ -4638,6 +4813,11 @@
     "name": "Soldier to Lord",
     "description": "Can be used if you control only 1 monster. Send 1 face-up \"Meklord Army\" monster on your field to your Graveyard and play 1 \"Meklord Emperor\" based on the list below. This Skill can only be used once, and only if you begin the Duel with a Deck that contains no monsters other than \"Meklord\" monster (Extra Deck does not count).\n\n ● \"Meklord Army of Wisel\" : \"Meklord Emperor Wisel\"\n ● \"Meklord Army of Skiel\" : \"Meklord Emperor Skiel\"\n ● \"Meklord Army of Granel\" : \"Meklord Emperor Granel\"",
     "rush": false
+  },
+  {
+    "name": "Sonic Overtake",
+    "description": "[REQUIREMENT] Can be activated during the turn you Normal Summoned \"Air Formula Eagle\".\n[EFFECT] 1 face-up monster on your field gains 500 ATK until the end of this turn. Then, you can add 1 \"Following World\", \"Atrium's Wind\", or \"Against Buster\" from your Deck or Graveyard to your hand. (Each card once per Duel.)",
+    "rush": true
   },
   {
     "name": "Sorcery Conduit",
@@ -4722,6 +4902,11 @@
   {
     "name": "Spirit Grasp",
     "description": "The following effects can be used once per Duel.\n\n ● Send 1 Level 8 DARK monster from your hand to the Graveyard. Then, draw 1 card.\n ● Can be used before your normal draw if you have at least 3 monsters in your Graveyard. Instead of conducting your normal draw, add 1 Level 5 or higher monster to your hand from your Graveyard. Then, select up to 3 Fiend-Type monsters and banish them. \n\nThis Skill can only be used if you begin the Duel with a Deck (excluding Extra Deck) that contains at least 1 \"Dark Necrofear\" and no monsters other than Fiend-Type or Zombie-Type monsters.",
+    "rush": false
+  },
+  {
+    "name": "Spirit Guidance",
+    "description": "You can only use this Skill's second effect once per Duel.\n1: At the beginning of the Duel, add 1 \"Guardian Eatos\" and 1 \"Celestial Sword - Eatos\" to your Deck.\n2: Can be used before your normal draw. Your normal draw this turn will be 1 \"Guardian Eatos\" from your Deck.",
     "rush": false
   },
   {
@@ -5030,6 +5215,11 @@
     "rush": false
   },
   {
+    "name": "The Destiny Draw",
+    "description": "[REQUIREMENT] Can be activated from turn 2 onward before your normal draw. (Once per Duel if going first, twice per Duel if going second.)\n[EFFECT] Place 1 \"The Dragon\" from your Deck or Graveyard on top of your Deck. In this Draw Phase, if you would draw until you have 5 cards for your normal draw, instead draw until you have 6 cards.",
+    "rush": true
+  },
+  {
     "name": "The Destroyer of D",
     "description": "Can be used from your 4th turn and oward, when you have 3000 or less Life Points. Play 1 'Destiny HERO - Dark Angel' from your hand to your opponent's field in Defense Position. If your opponent controls a 'Destiny HERO - Plasma' you can place 'Destiny HERO - Dark Angel' on top of your opponent's Deck instead. This Skill will not activate if you begin the Duel with a Deck that contains monsters other than 'Destiny HERO' monsters. \nThis Skill can only be used once per Duel.",
     "rush": false
@@ -5051,7 +5241,7 @@
   },
   {
     "name": "The Eye of the United Dragon",
-    "description": "You can use this Skill's first and second effects once per Duel if your Deck contains a total of 15 or more \"Dark Magician\" and/or cards that mention it.\n1: Shuffle 1 card from your hand into your Deck. Play 1 \"Timaeus the United Dragon\" from your hand, then add a total of 2 cards among \"Dark Magician\" and/or a card(s) that mentions it from your Deck to your hand.\n2: If you control a \"Dark Magician\", or your opponent controls a monster, play 1 \"Dark Magician\" or \"Dark Magician Girl\" that has a different name than the monsters you control from your Deck in face-down Defense Position (its battle position can be changed), then add 1 \"The Eye of Timaeus\" from outside your Deck to your hand.",
+    "description": "You can use this Skill's second and third effects once per Duel if your Deck contains a total of 15 or more \"Dark Magician\" and/or cards that mention it.\n1:Activated at the beginning of the Duel. If you are going first, during the first turn, your opponent will take no effect damage from your effects.\n2: Shuffle 1 card from your hand into your Deck. Play 1 \"Timaeus the United Dragon\" from your hand, then add a total of 2 cards among \"Dark Magician\" and/or a card(s) that mentions it from your Deck to your hand.\n3: If you control a \"Dark Magician\", or your opponent controls a monster, play 1 \"Dark Magician\" or \"Dark Magician Girl\" that has a different name than the monsters you control from your Deck in face-down Defense Position (its battle position can be changed), then add 1 \"The Eye of Timaeus\" from outside your Deck to your hand.",
     "rush": false
   },
   {
@@ -5120,6 +5310,11 @@
     "rush": false
   },
   {
+    "name": "The Power of the Cosmos",
+    "description": "[REQUIREMENT] Can be activated by revealing 1 \"Big Bang Egger\", \"Cosmoscallion\", or \"Galaxy Topping Troll\" in your hand.\n[EFFECT] Add 1 \"Outer Space\" or \"Chashooting Star\" from your Deck or Graveyard to your hand.",
+    "rush": true
+  },
+  {
     "name": "The Prodigy's Big Moment",
     "description": "[REQUIREMENT] Can be activated during a turn you Normal or Special Summoned \"Dian Keto the Cure Prodigy\". \n[EFFECT] Add 1 \"Nuvia the Mischievous\" or \"Rainapolis\" from your Deck or Graveyard to your hand.",
     "rush": true
@@ -5150,6 +5345,11 @@
     "rush": false
   },
   {
+    "name": "The Ties That Bind",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: At the beginning of the Duel, add 1 \"Shining Sarcophagus\" and 1 \"Silent Swordsman Zero\" to your Deck. (You can only have at most 3 copies of each card.)\n2: Can be used before your normal draw. One of the cards from your normal draw this turn will be \"Shining Sarcophagus\" from your Deck.\n3: Reveal 1 monster that mentions \"Shining Sarcophagus\" from your hand, then either place that card on the bottom of your Deck or send it to the Graveyard. Then, draw 2 cards.",
+    "rush": false
+  },
+  {
     "name": "The Unsealed Forbidden Door",
     "description": "You can only use this Skill's second and third effects once per Duel.\n1: At the beginning of your first turn, Set 1 \"The Seal of Orichalcos\" from outside of your Deck to your field. During this Duel, any effect damage your cards would inflict to your opponent becomes 0, you cannot Special Summon monsters from the Extra Deck, and you can only Normal or Special Summon Machine monsters.\n2: If you have activated \"The Seal of Orichalcos\" this Duel, reveal 1 Level 5 or higher Machine monster in your hand. Choose 3 Level 7 or higher Machine monsters with different names from your Deck. Add 1 of them to your hand, and send the rest to the GY.\n3: Send up to 2 monsters from your field to the GY, and add that many number of Level 7 or higher Machine monsters with different names from your Deck to your hand.",
     "rush": false
@@ -5165,6 +5365,11 @@
     "rush": false
   },
   {
+    "name": "There's No Way I'm Losing to You!",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: At the beginning of the Duel, add 1 \"Tyrant Dragon\" and 1 \"The Seal of Orichalcos\" to your Deck.\n2: Can be used before your normal draw. Your normal draw this turn will be 1 \"The Seal of Orichalcos\" from your Deck.\n3: Shuffle 2 cards, including at least 1 Dinosaur monster, from your hand into your Deck. Add 1 \"Tyrant Dragon\" from your Deck to your hand, and play 1 \"Giant Rex\" and 1 \"Gilasaurus\" from outside your Deck in face-up Defense Position.",
+    "rush": false
+  },
+  {
     "name": "Therion Battle Royale",
     "description": "You can only use this Skill's second and third effects once per Duel.\n1: You cannot Normal or Special Summon any monsters, except \"Therion\" monsters.\n2: Reveal 1 \"Therion\" monster in your hand. Add 1 \"Therion\" card from your Deck to your hand or send it to the GY. Then, add 1 \"Endless Engine Argyro System\" from outside of your Deck to your hand.\n3: Can be activated from turn 2 onward. Add 1 \"Therion\" monster from your Deck to your hand, then send up to 3 \"Therion\" cards from your Deck to the Graveyard.",
     "rush": false
@@ -5177,6 +5382,11 @@
   {
     "name": "This Is Gonna Be Hot!",
     "description": "The ATK of \"Battlin' Boxer\" monsters you control will be increased by 100 for each of the following conditions you have met during your turn.\n● You have a \"Battlin' Boxer\" monster in the Extra Monster Zone.\n● Your opponent has a monster in the Extra Monster Zone.\n● You have a Counter Trap Card in your Graveyard.",
+    "rush": false
+  },
+  {
+    "name": "Thorns of Hatred in Full Bloom",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: At the beginning of the Duel, add 2 Synchro Monsters to your Extra Deck. (You can only have at most 3 copies of each card.) During this Duel, any effect damage your cards would inflict to your opponent becomes 0, except for effect damage from \"Black Rose Garden\" and \"Bramble Rose Dragon\".\n2: Reveal 1 \"Twilight Rose Black Knight\" or \"Vengeful Witch\" in your hand. Add 2 cards that mention \"Black Rose Dragon\" from your Deck to your hand. Then, return 1 card from your hand to your Deck.\n3: If you control \"Bramble Rose Dragon\" or your opponent controls a monster, play 1 \"Rage Rose Witch\" from your Extra Deck or Graveyard and send 1 \"Glow-Up Bulb\" from outside your Deck to the Graveyard.",
     "rush": false
   },
   {
@@ -5541,7 +5751,7 @@
   },
   {
     "name": "Whispers of Good and Evil",
-    "description": "You can only use this Skill's second and third effects once per Duel.\n1: At the beginning of the Duel, add Pendulum Zones to your field. During this Duel, your opponent cannot target \"Vaalmonica\" in your Pendulum Zone with card effects.\n2: Reveal 1 \"Vaalmonica\" monster from your hand and add 1 \"Vaalmonica\" card from your Deck to your hand.\n3: If your opponent controls a card, Set 1 \"Vaalmonica\" Spell/Trap Card from your hand or Deck to your field. (This card can be activated the same turn.) If you Set the card from your hand, draw two cards and shuffle 1 card from your hand into your Deck.",
+    "description": "You can only use this Skill's second and third effects once per Duel.\n1: At the beginning of the Duel, add Pendulum Zones to your field. During this Duel, your opponent cannot target \"Vaalmonica\" in your Pendulum Zone with card effects.\n2: Reveal 1 \"Vaalmonica\" monster from your hand and add 1 \"Vaalmonica\" card from your Deck to your hand.\n3: If your opponent controls a card, Set 1 \"Vaalmonica\" Spell/Trap Card from your hand or Deck to your field. (This card can be activated the same turn.) If you Set it from your hand, also draw 1 card.",
     "rush": false
   },
   {
